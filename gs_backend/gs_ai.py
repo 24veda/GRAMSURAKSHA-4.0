@@ -177,7 +177,7 @@ def offline_answer(con, message, city="chennai"):
 def chat_stream(con, session, role, message, city="chennai", client_ctx="", env=os.environ, opener=urllib.request.urlopen, weather_fn=None):
     """Generator of text chunks. Saves the exchange to history only if a real answer completed."""
     if not SESSION_RE.match(session or ""): raise ValueError("bad session id")
-    message = clean_message(message); role = role if role in ROLES else "analyst"
+       message = clean_message(message); role = role if role in ROLES else "analyst"
     cfg = config(env)
     if not cfg["key"]:
         yield offline_answer(con, message, city); return
@@ -185,24 +185,17 @@ def chat_stream(con, session, role, message, city="chennai", client_ctx="", env=
     system = system_prompt(role, build_context(con, city, client_ctx, weather_fn))
     fn = stream_anthropic if cfg["provider"] == "anthropic" else stream_openai
     out = []
-       try:
+    try:
         for t in fn(cfg, system, msgs, opener):
             out.append(t)
             yield t
-
     except urllib.error.HTTPError as e:
         detail = e.read().decode("utf-8", "replace")
         yield "\nAI provider HTTP %d: %s" % (e.code, detail[:800])
         return
-
     except Exception as e:
         yield "\nThe AI provider could not be reached (%s)." % type(e).__name__
         return
-
     if out:
         history_add(con, session, "user", message)
         history_add(con, session, "assistant", "".join(out))
-    except Exception as e:
-        yield "\nThe AI provider could not be reached (%s)." % type(e).__name__; return
-    if out:
-        history_add(con, session, "user", message); history_add(con, session, "assistant", "".join(out))
