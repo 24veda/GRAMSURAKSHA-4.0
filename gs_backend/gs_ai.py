@@ -158,7 +158,7 @@ def stream_anthropic(cfg, system, messages, opener=urllib.request.urlopen):
             elif j.get("type") == "error": raise RuntimeError(j.get("error", {}).get("type", "provider error"))
 
 def stream_openai(cfg, system, messages, opener=urllib.request.urlopen):
-    body = {"model": cfg["model"], "max_tokens": 400, "stream": True, "messages": [{"role": "system", "content": system}] + messages}
+    body = {"model": cfg["model"], "max_completion_tokens": 400, "stream": True, "messages": [{"role": "system", "content": system}] + messages}
     h = {"Content-Type": "application/json", "Authorization": "Bearer " + cfg["key"]}
     with _open(cfg["base"] + "/v1/chat/completions", h, body, opener) as resp:
         for ev in sse_events(resp):
