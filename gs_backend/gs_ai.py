@@ -187,8 +187,10 @@ def chat_stream(con, session, role, message, city="chennai", client_ctx="", env=
     out = []
     try:
         for t in fn(cfg, system, msgs, opener): out.append(t); yield t
-    except urllib.error.HTTPError as e:
-        yield "\nThe AI provider returned HTTP %d. Check the server's API key, model name and quota." % e.code; return
+        except urllib.error.HTTPError as e:
+        detail = e.read().decode("utf-8", "replace")
+        yield "\nAI provider HTTP %d: %s" % (e.code, detail[:800])
+        return
     except Exception as e:
         yield "\nThe AI provider could not be reached (%s)." % type(e).__name__; return
     if out:
