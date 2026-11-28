@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GRAMSURAKSHA 4.0 – Where Intelligent Cities Meet Resilient Villages</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--olive:#8e9867;--terra:#e1937d;--terra-d:#a94f3a;--beige:#f8f3ec;--brown:#8d6959;--forest:#2f3a2a;--char:#2b2a28;--water:#7fa3a0;
+--bg:var(--beige);--ink:var(--char);--panel:#fff;--line:#e0d4c4;--soft:#efe6d9;--muted:#6f5a4e;--sky:#f1e7d8;--bld:#3b4440;--bld2:#56605a;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#1e211c;--ink:#efe9de;--panel:#272b24;--line:#3a4033;--soft:#2c3128;--muted:#c0b2a4;--sky:#2a2f26;--bld:#171a16;--bld2:#262b25;--terra-d:#e1937d}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#1e211c;--ink:#efe9de;--panel:#272b24;--line:#3a4033;--soft:#2c3128;--muted:#c0b2a4;--sky:#2a2f26;--bld:#171a16;--bld2:#262b25;--terra-d:#e1937d}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:400 1.05rem/1.65 "Hanken Grotesk",system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.1;margin:0;letter-spacing:-.02em}
+h2{font-size:clamp(1.9rem,4vw,3rem)}h3{font-size:1.3rem}
+p{margin:0 0 1rem;max-width:62ch}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--terra);outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(1.1rem,4vw,2.5rem)}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:1.1rem 0;gap:1rem;flex-wrap:wrap}
+.brand{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:1.25rem;text-decoration:none}
+.nav ul{display:flex;gap:1.4rem;list-style:none;margin:0;padding:0;flex-wrap:wrap;font-size:.95rem}
+.nav a{text-decoration:none;color:var(--muted)}.nav a:hover{color:var(--ink)}
+/* hero */
+.hero{padding:clamp(1.5rem,5vw,4rem) 0 0}
+.hero h1{font-size:clamp(2.6rem,7.4vw,6rem);max-width:13ch;letter-spacing:-.035em}
+.hero .lead{display:grid;grid-template-columns:1fr minmax(0,26rem);gap:2rem;align-items:end;margin-top:1.6rem}
+.hero .lead p{font-size:1.15rem;margin:0}
+.tag{font-family:Fraunces,Georgia,serif;font-style:italic;color:var(--terra-d);margin:0 0 .6rem}
+.scape{display:block;width:100%;height:auto;margin-top:2.4rem;background:var(--sky)}
+.scape .b{transform-box:fill-box;transform-origin:bottom;animation:rise 1.4s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i)*70ms)}
+@keyframes rise{from{transform:scaleY(.05);opacity:0}}
+.scape .flow{stroke-dasharray:6 8;animation:flow 6s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-56}}
+@media (prefers-reduced-motion:reduce){.scape .b,.scape .flow{animation:none}html{scroll-behavior:auto}}
+section{padding:clamp(3.5rem,8vw,7rem) 0}
+.alt{background:var(--soft)}
+.intro{display:grid;grid-template-columns:5fr 7fr;gap:clamp(1.5rem,5vw,5rem)}
+.intro .two{columns:2;column-gap:2rem}
+.badge{display:inline-block;background:var(--terra);color:#2b2a28;font-weight:700;font-size:.85rem;padding:.2rem .7rem;border-radius:99px}
+/* live */
+.live{display:grid;grid-template-columns:1.4fr 1fr;gap:clamp(1.5rem,4vw,3.5rem);margin-top:2rem;align-items:start}
+.vals{display:grid;grid-template-columns:repeat(4,1fr);border-top:2px solid var(--olive)}
+.vals div{padding:1rem .8rem 1rem 0}
+.vals b{display:block;font:600 2rem/1.1 Fraunces,Georgia,serif}
+.vals span{font-size:.88rem;color:var(--muted)}
+.spark{width:100%;height:150px;border-bottom:1px solid var(--line)}
+.risk{border-left:6px solid var(--olive);padding:.4rem 0 .4rem 1.2rem}
+.risk b{font:600 2.6rem/1 Fraunces,Georgia,serif}
+.dev{list-style:none;margin:1rem 0 0;padding:0}
+.dev li{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:.5rem 0;font-size:.95rem}
+.dot{display:inline-block;width:.6rem;height:.6rem;border-radius:50%;background:var(--olive);margin-right:.5rem}
+.dot.w{background:var(--terra)}
+/* map */
+.mapgrid{display:grid;grid-template-columns:7fr 5fr;gap:clamp(1.5rem,4vw,3rem);margin-top:2rem;align-items:start}
+.map{width:100%;height:auto;background:var(--sky)}
+.z{cursor:pointer}.z .fill{transition:fill-opacity .25s,stroke-width .25s}
+.z:hover .fill,.z[aria-pressed="true"] .fill{fill-opacity:.95}
+.z[aria-pressed="true"] .fill{stroke:var(--ink);stroke-width:3}
+.tabs{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.2rem}
+.tabs button{font:inherit;font-weight:500;background:none;border:1px solid var(--brown);color:var(--ink);padding:.45rem 1rem;border-radius:99px;cursor:pointer}
+.tabs button[aria-pressed="true"]{background:var(--forest);border-color:var(--forest);color:#f8f3ec}
+.panel dl{display:grid;grid-template-columns:auto 1fr;gap:.5rem 1.2rem;margin:1rem 0}
+.panel dt{color:var(--muted)}.panel dd{margin:0}
+.note{font-size:.9rem;color:var(--muted)}
+/* tech */
+.pipe{display:flex;flex-wrap:wrap;margin:2rem 0 2.5rem;border:1px solid var(--line);background:var(--panel)}
+.pipe div{flex:1 1 150px;padding:1.1rem;border-right:1px solid var(--line)}
+.pipe div:last-child{border:0}.pipe b{display:block;font-family:Fraunces,Georgia,serif}
+.pipe small{color:var(--muted)}
+.hw{columns:3 16rem;column-gap:2.5rem}
+.hw p{break-inside:avoid;margin-bottom:1.1rem}.hw strong{display:block}
+/* ai */
+.aigrid{display:grid;grid-template-columns:5fr 6fr;gap:clamp(1.5rem,5vw,4rem);align-items:center}
+.chat{background:var(--panel);border:1px solid var(--line);padding:1.3rem;border-radius:4px 22px 4px 22px}
+.msg{padding:.7rem 1rem;margin:.6rem 0;max-width:92%;font-size:.97rem}
+.msg.u{background:var(--forest);color:#f8f3ec;margin-left:auto;border-radius:16px 16px 2px 16px}
+.msg.a{background:var(--soft);border-radius:16px 16px 16px 2px}
+.sug{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1rem}
+.sug span{border:1px dashed var(--brown);border-radius:99px;padding:.25rem .8rem;font-size:.88rem;color:var(--muted)}
+/* math */
+.math{display:grid;grid-template-columns:repeat(2,1fr);gap:0 clamp(2rem,6vw,5rem);margin-top:2rem}
+.math div{border-top:1px solid var(--brown);padding:1rem 0 1.6rem}
+.f{font:italic 1.25rem/1.4 Fraunces,Georgia,serif;margin:.4rem 0}
+.math small{color:var(--muted)}
+.prep{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.5rem,5vw,5rem)}
+.prep ul{padding-left:1.1rem;margin:0}
+footer{background:var(--forest);color:#efe9de;padding:3rem 0}
+footer p{max-width:70ch;font-size:.92rem;opacity:.9}
+@media (max-width:820px){.hero .lead,.intro,.live,.mapgrid,.aigrid,.prep,.math{grid-template-columns:1fr}.vals{grid-template-columns:repeat(2,1fr)}.intro .two{columns:1}}
+
+.scape{background:var(--sky)}.scape text{font-family:Fraunces,Georgia,serif}
+.rural{display:flex;gap:.9rem;align-items:center;margin-top:1rem;font-size:.92rem;color:var(--muted);flex-wrap:wrap}
+input[type=range]{accent-color:var(--terra-d);width:min(280px,55vw)}
+.btn{display:inline-block;font:inherit;font-weight:700;background:var(--forest);color:#f8f3ec;border:0;padding:.6rem 1.3rem;border-radius:99px;cursor:pointer;text-decoration:none}
+.btn.o{background:none;color:var(--ink);border:1px solid var(--brown)}
+.cgrid{display:grid;grid-template-columns:5fr 7fr;gap:clamp(1.5rem,4vw,3.5rem);margin-top:2rem;align-items:start}
+.cmap{width:100%;height:auto;}
+.cmap text{font:600 15px Fraunces,Georgia,serif;fill:var(--ink);paint-order:stroke;stroke:var(--sky);stroke-width:4px;pointer-events:none}
+.cmap .pin{cursor:pointer}.cmap .pin circle.c{fill:var(--brown);stroke:var(--bg);stroke-width:3;transition:r .5s,fill .4s}
+.cmap .pin[aria-pressed="true"] circle.c{fill:var(--terra);r:10;stroke:var(--ink)}
+.cmap .ring{fill:none;stroke:var(--terra-d);stroke-width:2;opacity:0}
+.cmap .pin[aria-pressed="true"] .ring{animation:ping 2.2s infinite}
+@keyframes ping{from{r:8;opacity:.9}to{r:26;opacity:0}}
+@media (prefers-reduced-motion:reduce){.cmap .pin[aria-pressed="true"] .ring{animation:none}}
+.lnk{display:flex;gap:.7rem;flex-wrap:wrap;margin:1rem 0}
+.bars{display:flex;align-items:flex-end;gap:clamp(.3rem,1.4vw,1rem);margin-top:2rem}
+.bar{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center;font-size:.8rem;line-height:1.3;transition:opacity .4s}
+.bar b{font:600 1rem Fraunces,Georgia,serif}
+.bar i{display:block;width:100%;height:0;background:var(--olive);border-radius:6px 6px 0 0;border-bottom:2px solid var(--brown);transition:height 1.1s cubic-bezier(.2,.7,.2,1)}
+.bar.sel i{background:var(--terra)}.bar.dim{opacity:.4}
+.bar span{min-height:3.8em;padding-top:.4rem;color:var(--muted)}
+.two2{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.5rem,5vw,4rem);margin-top:2.2rem}
+.tl{list-style:none;margin:0;padding:0;border-left:3px solid var(--olive)}
+.tl li{position:relative;padding:0 0 1.5rem 1.4rem}
+.tl li::before{content:"";position:absolute;left:-10px;top:.4rem;width:16px;height:16px;border-radius:50%;background:var(--terra);border:3px solid var(--bg)}
+.tl b{font:600 1.15rem Fraunces,Georgia,serif;display:block}
+.calc label{display:block;margin:.8rem 0 .25rem;font-size:.92rem;color:var(--muted)}
+.calc select,.calc input{font:inherit;padding:.55rem .7rem;border:1px solid var(--line);background:var(--panel);color:var(--ink);width:100%;border-radius:8px}
+.big{font:600 clamp(2rem,5vw,3rem)/1.1 Fraunces,Georgia,serif;margin:1rem 0 .2rem}
+.ask{display:none;margin-top:1.6rem}.ask.on{display:block}
+.ask textarea{font:inherit;width:100%;padding:.6rem .8rem;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;margin-bottom:.6rem}
+#askOut{white-space:pre-wrap;margin-top:.8rem;font-size:.97rem}
+details.src{margin:0 0 1rem;font-size:.9rem}details.src a{color:#efe9de}
+@media (max-width:820px){.cgrid,.two2{grid-template-columns:1fr}.bars{overflow-x:auto}.bar{min-width:64px}}
+
+.dgrid{display:grid;grid-template-columns:7fr 5fr;gap:clamp(1.2rem,3vw,2.5rem);margin-top:2rem;align-items:start}
+.d3{position:relative;background:var(--sky);aspect-ratio:4/3;min-height:300px}
+.d3 canvas,.d3b canvas{width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+.d3b{background:var(--sky);height:300px}
+.leg{height:12px;margin:.9rem 0 .2rem}.legl{display:flex;justify-content:space-between;font-size:.8rem;color:var(--muted)}
+.ctl label{display:flex;justify-content:space-between;font-size:.92rem;margin-top:.8rem}.ctl input[type=range]{width:100%}
+.row{display:flex;gap:.5rem;flex-wrap:wrap;margin:.9rem 0}.row .btn{padding:.4rem .9rem;font-size:.9rem}
+.poi{list-style:none;margin:.6rem 0 0;padding:0;max-height:260px;overflow:auto}
+.poi button{display:flex;justify-content:space-between;gap:.6rem;width:100%;padding:.45rem .3rem;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font:inherit;font-size:.92rem;text-align:left;cursor:pointer}
+.poi button[aria-pressed="true"]{background:var(--soft)}
+.sw{display:inline-block;width:.7rem;height:.7rem;border-radius:50%;margin-right:.5rem}
+.cv{position:relative;height:260px}
+.lgrid{display:grid;grid-template-columns:2fr 1fr;gap:1.5rem;margin-top:2.2rem}
+.lg{max-height:360px;overflow:auto;border:1px solid var(--line);background:var(--panel);padding:.8rem;border-radius:8px;margin:1rem 0}
+.lg .msg.a::before{content:attr(data-who);display:block;font-size:.78rem;font-weight:700;color:var(--terra-d);margin-bottom:.2rem}
+.lg .msg{max-width:96%;white-space:pre-wrap}
+#agQ,#qa{font:inherit;width:100%;padding:.6rem .8rem;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;margin-bottom:.6rem}
+.sug button{font:inherit;font-size:.88rem;border:1px dashed var(--brown);background:none;color:var(--muted);border-radius:99px;padding:.25rem .8rem;cursor:pointer}
+.labg{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.5rem,5vw,4rem);margin-top:2rem}
+.card2{border-top:2px solid var(--olive);padding-top:1rem}
+.q{font:600 1.25rem/1.4 Fraunces,Georgia,serif;margin:.6rem 0}
+.sl{margin:1rem 0 0;padding:0;list-style:none;font-size:.95rem}
+@media (max-width:820px){.dgrid,.lgrid,.labg{grid-template-columns:1fr}}
+
+.lw{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(1rem,3vw,2rem);margin-top:1.6rem}
+.lw div.c{border-top:2px solid var(--olive);padding-top:.8rem}.lw b.t{font:600 2.2rem/1.1 Fraunces,Georgia,serif;display:block}
+.lw p{margin:.15rem 0;font-size:.93rem;max-width:none}.lw .r{font-weight:700;color:var(--terra-d)}
+.imd{margin:.8rem 0 0;padding-left:1.1rem;font-size:.95rem}.imd li{margin-bottom:.5rem}
+@media (max-width:820px){.lw{grid-template-columns:1fr 1fr}}
+.d3 canvas#c2d{width:auto;height:100%;margin:0 auto}.d3{display:flex;justify-content:center}.d3 canvas#c3d{width:100%}
+.cmap{background:rgba(127,163,160,.28)}
+.cv canvas{position:absolute;left:0;top:0}.d3b{position:relative}.lgrid>div,.labg>div{min-width:0}
+.legl{position:relative;height:1.3rem;display:block}.legl span{position:absolute;top:0;transform:translateX(-50%)}.legl span:first-child{transform:none}.legl span:last-child{transform:translateX(-100%)}
+.dgrid>*,.cgrid>*,.mapgrid>*,.live>*,.aigrid>*,.two2>*,.prep>*,.intro>*,.lgrid>*,.labg>*{min-width:0}.d3 canvas#c2d{max-width:100%}
+@media (max-width:820px){.d3{min-height:0}}
+.legl span{white-space:nowrap}
+section.wrap{padding-top:clamp(3.5rem,8vw,7rem);padding-bottom:clamp(3.5rem,8vw,7rem)}
+.nav.wrap,.hero.wrap{padding-left:clamp(1.1rem,4vw,2.5rem);padding-right:clamp(1.1rem,4vw,2.5rem)}
+@media (max-width:820px){.nav ul{flex-wrap:nowrap;overflow-x:auto;width:100%;gap:1.2rem;padding-bottom:.4rem}.nav a{white-space:nowrap}}
+</style>
+</head>
+<body>
+<header class="wrap nav">
+<a class="brand" href="#top">GRAMSURAKSHA 4.0</a>
+<nav aria-label="Sections"><ul><li><a href="#cities">Four cities</a></li><li><a href="#now">Live weather</a></li><li><a href="#depth">3D depth</a></li><li><a href="#live">Monitoring</a></li><li><a href="#map">Village map</a></li><li><a href="#mathlab">Maths lab</a></li><li><a href="#tech">Technology</a></li><li><a href="#ai">AI assistant</a></li><li><a href="#math">Mathematics</a></li><li><a href="#prepare">Preparedness</a></li></ul></nav>
+</header>
+
+<main id="top">
+<div class="wrap hero">
+<p class="tag">The Mathematical Brain of a Disaster-Resilient Village</p>
+<h1>Where Intelligent Cities Meet Resilient Villages.</h1>
+<div class="lead">
+<p>Connecting technology, mathematics and artificial intelligence to support environmental monitoring, sustainable water management and disaster preparedness.</p>
+<p class="note">Smart Monitoring. Safer Villages. Resilient Agriculture.</p>
+</div>
+</div>
+
+<div class="wrap"><div class="tabs" id="cityChips" role="group" aria-label="Choose a city" style="margin:2rem 0 0"></div>
+<div class="rural"><label for="rural">Urban</label><input id="rural" type="range" min="0" max="100" value="25" aria-label="Morph between the city silhouette and paddy fields"><span>Rural</span></div></div>
+<svg class="scape" id="scape" viewBox="0 0 1200 380" role="img" aria-label="Silhouette that morphs to match the selected city and the urban to rural slider.">
+<path id="ridge" fill="var(--olive)" opacity=".3"/><path id="prof" fill="var(--bld)"/><path id="topln" fill="none" stroke="var(--terra)" stroke-width="3" stroke-linejoin="round"/>
+<rect x="0" y="352" width="1200" height="28" fill="var(--water)" opacity=".55"/>
+<text id="lab" x="28" y="52" style="fill:var(--ink)" font-size="30"></text><text id="lab2" x="28" y="78" style="fill:var(--muted)" font-size="16"></text></svg>
+
+<section class="wrap intro" aria-labelledby="h-intro">
+<div><h2 id="h-intro">One platform, two landscapes.</h2></div>
+<div class="two"><p>GRAMSURAKSHA 4.0 grows out of DISASTERMATRIX 4.0, a disaster-management laboratory built on Arduino telemetry, transparent flood mathematics and city risk comparison. This version turns the same engine toward the village.</p><p>Water level, soil moisture, temperature and humidity are read from real sensors. Every calculation shows its formula, its units and its assumptions, so a student, a farmer or a panchayat member can check the working.</p><p>It is an educational prototype, not an official warning service.</p></div>
+</section>
+
+<section class="wrap" id="cities" aria-labelledby="h-cities">
+<h2 id="h-cities">Four cities along one coast and one delta.</h2>
+<p style="margin-top:1rem">Chennai, Puducherry, Tiruchirappalli and Thiruvarur sit in very different water settings: a river-and-drain metropolis, a low coastal town, the head of the Cauvery delta, and its flat tail end. Select a city to see published figures and open it in Google Maps.</p>
+<div class="cgrid">
+<svg class="cmap" id="cmap" viewBox="0 0 360 560" role="group" aria-label="Schematic map of the four cities">
+<path id="land" fill="var(--olive)" opacity=".35"/><path id="cauv" fill="none" stroke="var(--water)" stroke-width="4" stroke-linecap="round"/>
+<text x="232" y="300" style="font-weight:400;font-style:italic">Bay of Bengal</text><text x="40" y="470" style="font-size:12px;font-weight:400;font-style:italic">Cauvery, schematic</text><g id="pins"></g></svg>
+<div class="panel"><h3 id="cn"></h3><p id="cl" style="margin-top:.5rem"></p><dl id="cs"></dl><p class="note" id="cx"></p><p class="note" id="wx"></p>
+<div class="lnk"><a class="btn" id="gmLink" target="_blank" rel="noopener" href="#">Open in Google Maps</a><button class="btn o" id="gmBtn" type="button">Show map here</button></div>
+<p class="note" id="gmNote" hidden>If the area below stays blank, this preview blocks embedded maps. Use the Open in Google Maps link instead.</p><div id="gm"></div>
+<p class="note">The outline is a schematic drawn from city-centre coordinates and approximate coastline points. It is not a survey map and carries no flood extents.</p></div>
+</div></section>
+
+<section class="alt" id="rain" aria-labelledby="h-rain"><div class="wrap">
+<h2 id="h-rain">What the rain has actually done.</h2>
+<p style="margin-top:1rem">Annual rainfall figures from government planning documents. Bars use different periods and geographic definitions, so compare within a city, not across cities.</p>
+<div class="bars" id="bars" role="img" aria-label="Bar chart of annual rainfall reference values for the four cities"></div>
+<div class="two2"><div><h3 style="margin-bottom:1.2rem">Three storms, one delta</h3><ol class="tl">
+<li><b>Chennai, 1–2 December 2015</b>294 and 345 mm in 24 hours at two observatories, the most in a day since 1901. The Adyar overflowed and the airport flooded.</li>
+<li><b>Thiruvarur, 16 November 2018</b>Cyclone Gaja crossed the coast between Nagapattinam and Vedaranyam. Thiruvarur was among the worst-hit delta districts. Reported deaths ranged from 45 to 63 across sources.</li>
+<li><b>Puducherry, 30 November – 1 December 2024</b>Cyclone Fengal stalled near the coast. IMD logged 48.4 cm in 24 hours to 8:30 am, the highest 24-hour total in 30 years.</li></ol>
+<p class="note">Tiruchirappalli: the 2024 city action plan maps flood-prone areas rather than citing a single storm. See its card above.</p></div>
+<div class="calc"><h3>How much water fell?</h3><p class="note">Pick a real figure and a roof or field area. Rainfall volume in litres is rain in mm times area in m².</p>
+<label for="cp">Rainfall</label><select id="cp"></select><label for="ca">Area (m²)</label><input id="ca" type="number" min="1" max="1000000" value="100">
+<p class="big" id="co"></p><p class="note" id="cw"></p></div></div>
+</div></section>
+
+<section class="alt" id="now" aria-labelledby="h-now"><div class="wrap">
+<h2 id="h-now">Real conditions, updating while you watch.</h2>
+<p style="margin-top:1rem"><span class="badge" id="lwBadge">Connecting…</span> &nbsp;Weather-model data from Open-Meteo for the four city centres. It is model data, not a sensor and not an official gauge. Refreshes every 5 minutes (<span id="lwCnt">–</span>).</p>
+<p class="note" id="lwMsg"></p>
+<div class="lw" id="lwGrid"></div>
+<div class="row"><button class="btn o" id="lwRef" type="button">Refresh now</button></div>
+<div class="two2"><div><h3>IMD outlook, read on 27 November 2026</h3><p class="note">A dated snapshot from published reports, not a live feed.</p><ul class="imd">
+<li>Under easterly waves, isolated heavy rain was forecast over Tamil Nadu, Puducherry and Karaikal on 26–27 November, with isolated to scattered rain through 2 December (<a href="https://www.theweek.in/news/india/2026/11/26/imd-weather-forecast-tamil-nadu-keralam-should-expect-isolated-heavy-rainfall.html" target="_blank" rel="noopener">The Week, 26 Nov</a>).</li>
+<li>Thunderstorms, lightning and gusts of 30–40 km/h, reaching 50, were expected on 26–28 November (same report).</li>
+<li>On 24 November a yellow alert covered Chennai and nearby districts, and nine districts including Cuddalore, Thiruvarur and Thanjavur were warned of heavy rain (<a href="https://www.theweek.in/news/india/2026/11/24/tamil-nadu-weather-update-flash-flood-risk-in-chennai-imd-issues-heavy-rain-alert-in-nine-districts.html" target="_blank" rel="noopener">The Week, 24 Nov</a>).</li>
+<li>IMD Chennai’s daily report named Chennai, Thiruvarur and Puducherry in its isolated-heavy-rain outlook. Its table appears to show 259.9 mm for Tamil Nadu and Puducherry against a normal 312.1 mm, 17% below (<a href="https://mausam.imd.gov.in/chennai/mcdata/daily_weather_report.pdf" target="_blank" rel="noopener">IMD report</a>, read from a table whose headings I could not see).</li></ul></div>
+<div><h3>Next 7 days of rain (model)</h3><div class="cv"><canvas id="lwc"></canvas></div></div></div>
+</div></section>
+
+<section class="wrap" id="depth" aria-labelledby="h-depth">
+<h2 id="h-depth">Flood depth, in three dimensions.</h2>
+<p style="margin-top:1rem">Drag to rotate, scroll to zoom, click a marker. Blue shades show water depth from shallow to deep. Raise the rain, add drainage, and watch the terrain and every critical point respond. Switch city and the land morphs.</p>
+<div class="dgrid"><div><div class="tabs" id="vm" role="group" aria-label="View mode" style="margin-bottom:.8rem"></div><div class="d3"><canvas id="c3d" tabindex="0" aria-label="3D flood depth map. Arrow keys rotate."></canvas><canvas id="c2d" width="480" height="480" aria-label="2D flood depth map. Choose a marker from the list." style="display:none"></canvas></div>
+<div class="leg" id="leg"></div><div class="legl" id="legl"></div>
+<p class="note" id="vnote"></p><p class="note">Illustrative bathtub model with one flood level per city and invented marker positions. <span id="terSrc"></span> Not a survey, forecast or evacuation map.</p></div>
+<div class="ctl"><div class="tabs" id="dChips"></div>
+<label for="mm"><span>Rainfall</span><b id="mmv"></b></label><input id="mm" type="range" min="0" max="500" value="0">
+<label for="dr"><span>Drainage working</span><b id="drv"></b></label><input id="dr" type="range" min="0" max="80" value="0">
+<label for="wd"><span>Deepest water you can wade</span><b id="wdv"></b></label><input id="wd" type="range" min="0.2" max="1.5" step="0.1" value="0.6">
+<div class="row"><button class="btn" id="pF" type="button">Fengal, 484 mm</button><button class="btn o" id="pC" type="button">Chennai 2015, 345 mm</button><button class="btn o" id="pD" type="button">Dry</button><button class="btn o" id="pL" type="button" disabled>Live 24 h forecast rain</button></div>
+<label style="justify-content:flex-start;gap:.6rem"><input type="checkbox" id="auto"> Auto-storm: rain varies on its own every 3 s</label>
+<p id="rt" class="note" style="margin-top:.8rem" aria-live="polite"></p>
+<ul class="poi" id="poi" aria-label="Critical points and rescue points"></ul></div></div></section>
+
+<section class="alt" id="live" aria-labelledby="h-live"><div class="wrap">
+<h2 id="h-live">Live monitoring, at a glance.</h2>
+<p style="margin-top:1rem"><span class="badge" id="srcBadge">Simulated sample data</span> &nbsp;This preview generates its own values. In the app, readings come from your Arduino or ESP32 and are labelled as hardware, manual or simulation.</p>
+<div class="live">
+<div><div class="vals" aria-live="off"><div><b id="v-w">6.0</b><span>Water depth, cm</span></div><div><b id="v-s">42</b><span>Soil moisture, %</span></div><div><b id="v-t">29.0</b><span>Temperature, °C</span></div><div><b id="v-h">68</b><span>Humidity, %</span></div></div>
+</div>
+<div><div class="risk"><span class="note">Experimental risk index (demo thresholds)</span><br><b id="rk">0</b><span id="rl"> / 100</span></div>
+<p class="note" style="margin-top:.8rem">Weighted from depth, rise rate, soil moisture and assumed drainage stress. It is an index, not a probability.</p>
+<ul class="dev" id="devList"><li><span><i class="dot"></i>Tank station (UNO R4 Minima)</span><span>Sample: online</span></li><li><span><i class="dot"></i>Field station (ESP32)</span><span>Sample: online</span></li><li><span><i class="dot w"></i>Shelter station (ESP32)</span><span>Sample: delayed</span></li></ul></div>
+</div><div class="lgrid"><div><h3>Live graph and trend forecast</h3><div class="cv" id="lcw"><canvas id="lc"></canvas></div><p class="note" id="fc" aria-live="off"></p><p class="note" id="alNote"></p><p class="note"><span id="upd">Waiting for data</span> · refreshes every 1.5 s. Simulated stream and a simple straight-line trend, not a weather forecast.</p></div>
+<div><h3>What drives the risk?</h3><div class="cv"><canvas id="rp"></canvas></div></div></div></div></section>
+
+<section class="wrap" id="map" aria-labelledby="h-map">
+<h2 id="h-map">The village, in four zones.</h2>
+<p style="margin-top:1rem">Select a zone to see what is monitored there. Values shown are sample figures for the demonstration.</p>
+<div class="mapgrid">
+<svg class="map" viewBox="0 0 600 420" role="group" aria-label="Interactive village map with four zones">
+<g class="z" id="z-agri" tabindex="0" role="button" aria-label="Agricultural zone"><path class="fill" d="M10 10H300V200H10Z" fill="var(--olive)" fill-opacity=".6" stroke="var(--bg)" stroke-width="3"/><g stroke="var(--forest)" stroke-width="2" opacity=".5"><path d="M30 50H280M30 80H280M30 110H280M30 140H280M30 170H280"/></g><circle cx="150" cy="95" r="7" fill="var(--terra)" stroke="var(--ink)" stroke-width="2"/></g>
+<g class="z" id="z-water" tabindex="0" role="button" aria-label="Water zone"><path class="fill" d="M300 10H590V200H300Z" fill="var(--water)" fill-opacity=".55" stroke="var(--bg)" stroke-width="3"/><ellipse cx="440" cy="85" rx="80" ry="38" fill="var(--water)"/><path d="M300 150Q420 140 590 165" stroke="#fff" stroke-width="7" fill="none" opacity=".6"/><circle cx="440" cy="85" r="7" fill="var(--terra)" stroke="var(--ink)" stroke-width="2"/></g>
+<g class="z" id="z-home" tabindex="0" role="button" aria-label="Residential zone"><path class="fill" d="M10 200H300V410H10Z" fill="var(--brown)" fill-opacity=".5" stroke="var(--bg)" stroke-width="3"/><g fill="var(--beige)" stroke="var(--ink)" stroke-width="1.5"><rect x="40" y="240" width="40" height="30"/><rect x="110" y="240" width="40" height="30"/><rect x="180" y="240" width="40" height="30"/><rect x="60" y="330" width="40" height="30"/><rect x="150" y="330" width="40" height="30"/></g><g fill="var(--terra)"><path d="M36 240l24-16 24 16zM106 240l24-16 24 16zM176 240l24-16 24 16zM56 330l24-16 24 16zM146 330l24-16 24 16z"/></g><path d="M10 295H300" stroke="var(--char)" stroke-width="8" opacity=".5"/><circle cx="230" cy="295" r="7" fill="var(--terra)" stroke="var(--ink)" stroke-width="2"/></g>
+<g class="z" id="z-safe" tabindex="0" role="button" aria-label="Safety zone"><path class="fill" d="M300 200H590V410H300Z" fill="var(--forest)" fill-opacity=".55" stroke="var(--bg)" stroke-width="3"/><path d="M340 380Q450 270 560 380Z" fill="var(--olive)"/><rect x="420" y="290" width="60" height="42" fill="var(--beige)" stroke="var(--ink)" stroke-width="1.5"/><path d="M414 290l36-24 36 24z" fill="var(--terra)"/><rect x="330" y="230" width="70" height="30" fill="var(--beige)" stroke="var(--ink)" stroke-width="1.5"/><rect x="500" y="230" width="60" height="30" fill="var(--beige)" stroke="var(--ink)" stroke-width="1.5"/><circle cx="450" cy="315" r="7" fill="var(--terra)" stroke="var(--ink)" stroke-width="2"/></g>
+<path d="M300 200V10M10 200H590" stroke="var(--char)" stroke-width="4" stroke-dasharray="10 8" opacity=".35" fill="none" pointer-events="none"/>
+</svg>
+<div class="panel"><div class="tabs" id="tabs"></div><h3 id="zt"></h3><p id="zd" style="margin-top:.6rem"></p><dl id="zl"></dl><p class="note">Educational demonstration. Routes and risk colours are not official emergency navigation.</p></div>
+</div></section>
+
+<section class="wrap" id="mathlab" aria-labelledby="h-lab"><h2 id="h-lab">Maths you can play with.</h2>
+<div class="labg"><div class="card2"><h3>Rain maths quiz</h3><p class="note" id="qs">0 points · streak 0</p><p class="q" id="qq"></p>
+<input id="qa" inputmode="decimal" aria-label="Your answer" placeholder="Type your answer"><div class="row"><button class="btn" id="qb" type="button">Check</button><button class="btn o" id="qh" type="button">Hint</button><button class="btn o" id="qn" type="button">New question</button></div><p id="qf" aria-live="polite"></p></div>
+<div class="card2"><h3>Drain race</h3><p class="note">A one-hectare catchment, 12 hours of storm, 80% runoff and 10% infiltration. Keep the stored water below capacity at the lowest cost (drainage counts double).</p>
+<div class="ctl"><label for="rtot"><span>Storm total</span><b id="rtv"></b></label><input id="rtot" type="range" min="100" max="500" step="10" value="300">
+<label for="rdr"><span>Drainage capacity</span><b id="rdv"></b></label><input id="rdr" type="range" min="0" max="1500" step="50" value="300">
+<label for="rcp"><span>Storage tank</span><b id="rcv"></b></label><input id="rcp" type="range" min="0" max="3000" step="100" value="500"></div>
+<div class="cv"><canvas id="rc"></canvas></div><p id="ro" aria-live="polite"></p><div class="row"><button class="btn o" id="rpre" type="button">Try the Fengal storm (484 mm)</button></div></div></div></section>
+
+<section class="alt" id="charts" aria-labelledby="h-ch"><div class="wrap"><h2 id="h-ch">The same numbers, flat and solid.</h2>
+<p style="margin-top:1rem">Choose a data set and the pie and the 3D bars reshape together.</p>
+<label for="ds" class="note">Data set </label><select id="ds" style="font:inherit;padding:.4rem .7rem;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink)"><option value="seasons">Thiruvarur rainfall by season (TNAU plan)</option><option value="chennai">Chennai monsoon share (CAG audit)</option></select>
+<div class="labg"><div class="cv" style="height:300px"><canvas id="spie"></canvas></div><div><div class="d3b"><canvas id="c3b"></canvas></div></div></div><ul class="sl" id="sl"></ul></div></section>
+
+<section class="alt" id="tech" aria-labelledby="h-tech"><div class="wrap">
+<h2 id="h-tech">From sensor to dashboard.</h2>
+<div class="pipe"><div><b>Sensors</b><small>Water, soil, air, gas</small></div><div><b>Arduino or ESP32</b><small>USB serial or Wi-Fi</small></div><div><b>Python backend</b><small>Validates each reading</small></div><div><b>SQLite</b><small>Timestamped history</small></div><div><b>Dashboard</b><small>Streamlit, charts, reports</small></div></div>
+<div class="hw"><p><strong>HC-SR04 ultrasonic</strong>Measures distance to the water surface. Depth is the empty-tank height minus that distance.</p><p><strong>Water-level module</strong>A coarse wet-or-dry check that backs up the ultrasonic reading.</p><p><strong>Capacitive soil sensor</strong>Relative soil moisture from a two-point calibration.</p><p><strong>DHT11</strong>Air temperature and humidity, about ±2 °C and ±5 %RH.</p><p><strong>MQ-7</strong>A relative carbon-monoxide trend. It is uncalibrated and is not a safety alarm.</p><p><strong>UNO R4 Minima, ESP32, HC-05</strong>5 V boards over USB, a 3.3 V board over Wi-Fi, and an optional Bluetooth link.</p></div>
+</div></section>
+
+<section class="wrap" id="ai" aria-labelledby="h-ai"><div class="aigrid">
+<div><h2 id="h-ai">Ask the village.</h2><p style="margin-top:1rem">GRAMSURAKSHA AI explains readings, formulas and flood models in plain language, using the project’s data through read-only functions. It cannot run commands or control hardware.</p><p class="note">This is a mock-up of the chat panel. Replies inside the app come from a live AI model you configure with your own API key; without one it shows a labelled offline fallback.</p></div>
+<div class="chat" aria-label="Chat interface preview"><div class="msg u">Why is the risk index higher than the water depth suggests?</div><div class="msg a">The index also counts how fast the water is rising and how wet the soil is. Wet soil absorbs less, so the same depth carries more weight.</div><div class="msg u">Show me the tank volume working.</div><div class="msg a">Volume in litres = length × width × depth ÷ 1000, all in cm. For 40 × 30 cm at 6 cm depth that is 7.2 L.</div><div class="sug"><span>Explain water balance</span><span>Which zone is wettest?</span><span>Clear chat</span></div></div>
+</div><div class="agents" style="margin-top:3rem"><h3>GRAMSURAKSHA AI: four specialists and a council</h3><p class="note" id="agNote">Checking for live AI…</p>
+<div class="tabs" id="agTabs" style="margin-top:1rem"></div><div class="lg" id="agLog" aria-live="polite"></div>
+<textarea id="agQ" rows="2" placeholder="Ask about the live data, the depth map or the maths"></textarea>
+<div class="row"><button class="btn" id="agBtn" type="button">Ask this agent</button><button class="btn o" id="agAll" type="button">Ask the council</button><button class="btn o" id="agClr" type="button">Clear chat</button></div><div class="sug" id="agSug"></div>
+<p class="note">AI answers can be wrong. Educational only: not a warning service or emergency guidance.</p></div></section>
+
+<section class="alt" id="math" aria-labelledby="h-math"><div class="wrap">
+<h2 id="h-math">The mathematics is on show.</h2>
+<div class="math">
+<div><h3>Tank volume</h3><p class="f">V = L × W × d ÷ 1000</p><small>V in litres; L, W, d in cm.</small></div>
+<div><h3>Rainfall volume</h3><p class="f">V = rain × A</p><small>rain in mm, A in m². One millimetre over one square metre is one litre.</small></div>
+<div><h3>Water balance</h3><p class="f">Δstorage = inflow − drainage − infiltration</p><small>All terms in litres over the same time step.</small></div>
+<div><h3>Rate of rise</h3><p class="f">r = (d₂ − d₁) ÷ Δt</p><small>cm per minute between two readings.</small></div>
+<div><h3>Ultrasonic depth</h3><p class="f">depth = H − (t × v ÷ 2)</p><small>t is echo time, v ≈ 331.3 + 0.606·T m/s, H is empty-tank height.</small></div>
+<div><h3>Risk index</h3><p class="f">0.40 depth + 0.30 rise + 0.15 soil + 0.15 drainage</p><small>Each part scaled 0–100. A weighted index, not a forecast.</small></div>
+</div></div></section>
+
+<section class="wrap" id="prepare" aria-labelledby="h-prep"><div class="prep">
+<div><h2 id="h-prep">Sustainable water, prepared people.</h2></div>
+<div><p>Storing rain in ponds and tanks, draining roads before they flood, and knowing where the raised shelter is: these are ordinary village decisions. Measured water levels and shown arithmetic help people make them with evidence.</p>
+<ul><li>Compare drainage designs under identical rainfall assumptions.</li><li>Plan routes to a shelter with some roads marked as blocked.</li><li>Keep weather-service data separate from your own sensor readings.</li></ul></div>
+</div></section>
+</main>
+
+<footer><div class="wrap"><p><b>GRAMSURAKSHA 4.0</b> – built on DISASTERMATRIX 4.0.</p><details class="src"><summary>Sources for the figures on this page</summary><ul>
+<li><a href="https://tngcc.tn.gov.in/wp-content/uploads/2025/10/Chennai_Climate_Action_Plan_ENG_5d827c7dec_compressed.pdf" target="_blank" rel="noopener">Chennai Climate Action Plan</a> (1,298 mm, 2,830 mm)</li>
+<li><a href="https://earthobservatory.nasa.gov/images/87131/historic-rainfall-floods-southeast-india" target="_blank" rel="noopener">NASA Earth Observatory, Chennai December 2015</a></li>
+<li><a href="https://revenue.py.gov.in/downloads/dm/DM%20Action%20Plan%202023.pdf" target="_blank" rel="noopener">Puducherry District Disaster Management Action Plan 2023</a> (2,561.6 mm, 1,267 mm)</li>
+<li><a href="https://www.newsonair.gov.in/life-in-puducherry-and-adjoining-areas-continue-to-remain-disrupted-following-cyclone-fengal" target="_blank" rel="noopener">All India Radio on Cyclone Fengal, citing IMD</a></li>
+<li><a href="https://www.trichycorporation.gov.in/wh-assets/tccdetails/CAP.pdf" target="_blank" rel="noopener">Trichy Climate Resilient City Action Plan</a> (860.3 mm, 761 mm, flood-influence area)</li>
+<li><a href="https://cgwb.gov.in/sites/default/files/2022-10/thiruvaru.pdf" target="_blank" rel="noopener">CGWB Thiruvarur groundwater brochure</a> (1,184 mm, 1901–2000)</li>
+<li><a href="https://annauniv.edu/cccdm/districtprofiles/thiruvarur.html" target="_blank" rel="noopener">Anna University Thiruvarur district profile</a> (1,165.4 mm, 1951–2020)</li>
+<li><a href="https://reliefweb.int/disaster/tc-2018-000413-ind" target="_blank" rel="noopener">ReliefWeb: Cyclone Gaja 2018</a></li></ul>
+<p>Live weather: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> forecast and flood APIs. IMD outlook: the three links in the live-weather section.</p><p>City coordinates are rounded city-centre values. Elevation and delta description for Thiruvarur follow the CGWB brochure and Wikipedia.</p></details><p>Educational prototype. Not an official flood forecast, public warning service or certified emergency tool. Follow your local authorities in any real emergency.</p></div></footer>
+
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+// live preview (simulated)
+var w=6,s=42,t=29,h=68,hist=[];window.GSL_hist=hist;
+function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+function tick(){
+ var prev=w,LV=window.GS_LIVE&&window.GS_LIVE.last;
+ if(LV){if(LV.water_level_cm!=null)w=clamp(LV.water_level_cm,0,30);if(LV.soil_moisture_pct!=null)s=clamp(LV.soil_moisture_pct,0,100);if(LV.temperature_c!=null)t=LV.temperature_c;if(LV.humidity_pct!=null)h=LV.humidity_pct}
+ else{w=clamp(w+(Math.random()-.46)*.9,1,24);s=clamp(s+(Math.random()-.5)*2,15,90);
+ t=clamp(t+(Math.random()-.5)*.4,24,36);h=clamp(h+(Math.random()-.5)*2,40,90)}
+ hist.push(w);if(hist.length>40)hist.shift();
+ $('v-w').textContent=w.toFixed(1);$('v-s').textContent=Math.round(s);$('v-t').textContent=t.toFixed(1);$('v-h').textContent=Math.round(h);
+ var depth=Math.min(100,w/30*100),rise=Math.min(100,Math.max(0,(w-prev)*60+20)),r=.4*depth+.3*rise+.15*s+.15*35;
+ window.GSL_last={depth:depth,rise:rise,soil:s,r:r,w:w,t:t,h:h};$('rk').textContent=r.toFixed(0);$('rl').textContent=' / 100 · '+(r<30?'Low':r<60?'Moderate':'High');
+ var d=hist.map(function(v,i){return(i?'L':'M')+(i/39*400).toFixed(1)+' '+(140-v/26*130).toFixed(1)}).join('');
+ if($('sp'))$('sp').setAttribute('d',d);
+}
+tick();setInterval(tick,1500);
+// zones
+var Z={agri:{n:'Agricultural zone',d:'Paddy and vegetable fields. Soil moisture shows when to irrigate and when fields can take no more water.',r:[['Sensors','Capacitive soil moisture, DHT11'],['Device','ESP32 field station, Wi-Fi'],['Sample soil moisture','42 %'],['Analysis','Relative moisture from two-point calibration']]},
+water:{n:'Water zone',d:'Pond, canal and storage tank. Depth and volume show how much water is held and how fast it is rising.',r:[['Sensors','HC-SR04, water-level module'],['Device','UNO R4 Minima, USB serial'],['Sample depth','6.0 cm (tank model)'],['Analysis','Tank volume, water balance, rate of rise']]},
+home:{n:'Residential zone',d:'Houses, lanes and drains. Drainage capacity against rainfall inflow decides whether lanes stay passable.',r:[['Sensors','DHT11, drain-level check'],['Device','ESP32 street station, Wi-Fi'],['Sample humidity','68 %'],['Analysis','Drainage and infiltration comparison']]},
+safe:{n:'Safety zone',d:'School, health centre and the raised shelter. These are the destinations when the route planner is run.',r:[['Sensors','Shelter-station air and gas trend'],['Device','ESP32 shelter station, Wi-Fi'],['Sample status','Delayed reading'],['Analysis','Shortest route avoiding blocked roads']]}};
+var map={agri:'z-agri',water:'z-water',home:'z-home',safe:'z-safe'},cur='agri';
+function show(k){cur=k;var z=Z[k];$('zt').textContent=z.n;$('zd').textContent=z.d;
+ $('zl').innerHTML=z.r.map(function(x){return'<dt>'+x[0]+'</dt><dd>'+x[1]+'</dd>'}).join('');
+ for(var q in map){$(map[q]).setAttribute('aria-pressed',q===k);}
+ Array.prototype.forEach.call($('tabs').children,function(b){b.setAttribute('aria-pressed',b.dataset.k===k)});}
+for(var k in Z){(function(k){var b=document.createElement('button');b.textContent=Z[k].n.replace(' zone','');b.dataset.k=k;b.onclick=function(){show(k)};$('tabs').appendChild(b);
+ var g=$(map[k]);g.addEventListener('click',function(){show(k)});g.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();show(k)}});})(k)}
+show('agri');
+})();
+</script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var C={
+chennai:{n:'Chennai',lat:13.0827,lon:80.2707,l:'Coastal metropolis crossed by the Adyar and Cooum rivers and the Buckingham Canal.',
+ s:[['Average annual rainfall','1,298 mm (1970–2000)'],['Annual rainfall, 2021','about 2,830 mm'],['Wettest day on record','294–345 mm, 1–2 Dec 2015'],['Season','Most rain falls in the north-east monsoon']],
+ x:'Flood risk here comes from rivers, tanks and urban drainage together.'},
+trichy:{n:'Tiruchirappalli',lat:10.7905,lon:78.7047,l:'Inland city on the Cauvery, at the head of the delta, with the Rock Fort at its centre.',
+ s:[['Average annual rainfall','860.3 mm (1901–2023)'],['Annual rainfall, 2023','761 mm'],['Flood-influence area','about 21% of city area (planning study)'],['People in that assessment','about 0.23 million']],
+ x:'Planning-study estimates from the 2024 city action plan, not current measurements.'},
+pondy:{n:'Puducherry',lat:11.9416,lon:79.8083,l:'Low coastal town where heavy rain meets a flat, drain-dependent landscape.',
+ s:[['Annual rainfall, 2021','2,561.6 mm'],['Annual rainfall, 2022','1,267 mm'],['Cyclone Fengal, 24 h to 8:30 am 1 Dec 2024','48.4 cm (IMD)'],['Rank of that day','Highest 24-hour total in 30 years']],
+ x:'The 2023 district plan lists modelled regional flood-hazard classes from under 1 m to over 3 m.'},
+thiruvarur:{n:'Thiruvarur',lat:10.773,lon:79.637,l:'Flat tail end of the Cauvery delta, built around canals, paddy and the temple tank.',
+ s:[['Average annual rainfall','1,184 mm (1901–2000)'],['Alternative record','1,165.4 mm (1951–2020)'],['Average town elevation','about 3 m'],['Cyclone Gaja','16 Nov 2018, among worst-hit districts']],
+ x:'Agriculture plans list the district as susceptible to both flood and drought.'}};
+var order=['chennai','trichy','pondy','thiruvarur'],cur='chennai';
+/* morphing silhouette */
+var N=121,W=1200,H=380,SX=W/(N-1),cityArr=null,arr=null,raf=0;
+function R(sd){var q=sd;return function(){q=q*16807%2147483647;return q/2147483647}}
+function blocks(sd,a,b,lo,hi){var r=R(sd),o=[],i=0;while(i<N){var w=Math.floor(a+r()*(b-a)),h=lo+r()*(hi-lo);for(var k=0;k<w&&i<N;k++,i++)o.push(h)}return o}
+function put(a,i0,hs){hs.forEach(function(h,j){if(i0+j<N)a[i0+j]=h})}
+function sea(a,f){for(var i=f;i<N;i++)a[i]=5}
+var P={chennai:function(){var a=blocks(7,3,7,90,260);sea(a,100);return a},
+trichy:function(){var a=blocks(11,4,9,45,115);for(var i=0;i<N;i++){var g=170*Math.exp(-Math.pow((i-58)/8,2));if(g>a[i])a[i]=g}put(a,92,[110,170,230,260,230,170,110]);return a},
+pondy:function(){var a=blocks(23,5,10,40,85);put(a,66,[210,210]);sea(a,98);return a},
+thiruvarur:function(){var a=[];for(var i=0;i<N;i++)a.push(22+9*Math.sin(i*.55)+5*Math.sin(i*1.3));put(a,38,[70,110,160,210,160,110,70]);put(a,98,[60,95,130,95,60]);return a}};
+var paddy=[];for(var i=0;i<N;i++)paddy.push(26+12*Math.sin(i*.5));
+function target(){var r=$('rural').value/100,c=P[cur]();return c.map(function(v,i){return v*(1-r)+paddy[i]*r})}
+function pt(a,i){return (i*SX).toFixed(1)+' '+(H-a[i]).toFixed(1)}
+function draw(a){var d='M0 '+H,t='',i;for(i=0;i<N;i++){d+='L'+pt(a,i);t+=(i?'L':'M')+pt(a,i)}
+ $('prof').setAttribute('d',d+'L'+W+' '+H+'Z');$('topln').setAttribute('d',t);
+ var rd='M0 '+H;for(i=0;i<N;i++){var s0=0,c=0;for(var k=-7;k<=7;k++){if(a[i+k]!==undefined){s0+=a[i+k];c++}}rd+='L'+(i*SX).toFixed(1)+' '+(H-(s0/c*.6+45)).toFixed(1)}
+ $('ridge').setAttribute('d',rd+'L'+W+' '+H+'Z')}
+function morph(ms){var tg=target();if(!arr){arr=tg;draw(arr);return}
+ var fr=arr.slice(),t0=performance.now(),du=matchMedia('(prefers-reduced-motion: reduce)').matches?0:ms;cancelAnimationFrame(raf);
+ (function f(now){var p=du?Math.min(1,(now-t0)/du):1,e=1-Math.pow(1-p,3);arr=fr.map(function(v,i){return v+(tg[i]-v)*e});draw(arr);if(p<1)raf=requestAnimationFrame(f)})(t0)}
+$('rural').oninput=function(){morph(300)};
+/* schematic map */
+function X(lo){return(lo-78.4)*155}function Y(la){return(13.6-la)*155}
+var coast=[[80.33,13.6],[80.31,13.4],[80.29,13.1],[80.25,12.85],[80.19,12.62],[80.05,12.35],[79.95,12.2],[79.85,11.95],[79.77,11.75],[79.77,11.45],[79.86,11.15],[79.85,10.77],[79.86,10.4],[79.85,10.28],[79.62,10.3],[79.4,10.34],[79.2,10.2],[79.1,10.0]];
+$('land').setAttribute('d','M'+coast.map(function(c){return X(c[0]).toFixed(1)+' '+Y(c[1]).toFixed(1)}).join('L')+'L0 '+Y(10).toFixed(1)+'L0 0Z');
+$('cauv').setAttribute('d','M'+[[78.7047,10.7905],[78.82,10.83],[79.14,10.79],[79.5,10.78],[79.85,10.76]].map(function(c){return X(c[0]).toFixed(1)+' '+Y(c[1]).toFixed(1)}).join('L'));
+var NS='http://www.w3.org/2000/svg';
+function el(t,a,p){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
+order.forEach(function(k){var c=C[k],x=X(c.lon),y=Y(c.lat);
+ var g=el('g',{'class':'pin',id:'pin-'+k,tabindex:0,role:'button','aria-label':c.n},$('pins'));
+ el('circle',{'class':'ring',cx:x,cy:y,r:8},g);el('circle',{'class':'c',cx:x,cy:y,r:7},g);
+ var west=(k==='chennai'||k==='pondy');var t=el('text',{x:west?x-14:x+14,y:(k==='trichy'?y-12:y+5),'text-anchor':west?'end':'start'},g);t.textContent=c.n;
+ g.addEventListener('click',function(){pick(k)});g.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(k)}});
+ var b=document.createElement('button');b.textContent=c.n;b.dataset.k=k;b.onclick=function(){pick(k)};$('cityChips').appendChild(b)});
+/* bars */
+var B=[['chennai','Chennai','1970–2000 avg',1298],['chennai','Chennai','2021',2830],['pondy','Puducherry','2021',2561.6],['pondy','Puducherry','2022',1267],['trichy','Tiruchirappalli','1901–2023 avg',860.3],['trichy','Tiruchirappalli','2023',761],['thiruvarur','Thiruvarur','1901–2000 avg',1184]];
+B.forEach(function(r){var d=document.createElement('div');d.className='bar';d.dataset.c=r[0];
+ d.innerHTML='<b>'+r[3].toLocaleString('en-IN')+'</b><i></i><span>'+r[1]+'<br>'+r[2]+'</span>';d.dataset.v=r[3];$('bars').appendChild(d)});
+setTimeout(function(){Array.prototype.forEach.call($('bars').children,function(d){d.querySelector('i').style.height=(d.dataset.v/2830*190)+'px'})},250);
+/* calculator */
+var CP=[['Cyclone Fengal, Puducherry, 24 h (IMD)',484],['Chennai, 1–2 Dec 2015, higher observatory',345],['Chennai, 1–2 Dec 2015, other observatory',294],['Chennai, average year (1970–2000)',1298],['Thiruvarur, average year (1901–2000)',1184],['Tiruchirappalli, average year (1901–2023)',860.3]];
+CP.forEach(function(r,i){var o=document.createElement('option');o.value=r[1];o.textContent=r[0]+' – '+r[1]+' mm';$('cp').appendChild(o)});
+function calc(){var mm=+$('cp').value,a=Math.max(1,+$('ca').value||1),L=mm*a;
+ $('co').textContent=L.toLocaleString('en-IN',{maximumFractionDigits:0})+' litres';
+ $('cw').textContent=mm+' mm × '+a.toLocaleString('en-IN')+' m² = '+L.toLocaleString('en-IN',{maximumFractionDigits:0})+' L, about '+(L/1000).toLocaleString('en-IN',{maximumFractionDigits:1})+' household 1,000 L tanks, or '+Math.round(L/36).toLocaleString('en-IN')+' of the 36 L lab tanks (40 × 30 × 30 cm) used in this project.'}
+$('cp').onchange=calc;$('ca').oninput=calc;calc();
+/* selection */
+function pick(k){cur=k;var c=C[k];
+ Array.prototype.forEach.call($('cityChips').children,function(b){b.setAttribute('aria-pressed',b.dataset.k===k)});
+ order.forEach(function(o){$('pin-'+o).setAttribute('aria-pressed',o===k)});
+ Array.prototype.forEach.call($('bars').children,function(d){d.classList.toggle('sel',d.dataset.c===k);d.classList.toggle('dim',d.dataset.c!==k)});
+ $('cn').textContent=c.n;$('cl').textContent=c.l;$('cx').textContent=c.x;
+ $('cs').innerHTML=c.s.map(function(r){return'<dt>'+r[0]+'</dt><dd>'+r[1]+'</dd>'}).join('');
+ $('gmLink').href='https://www.google.com/maps/search/?api=1&query='+c.lat+','+c.lon;
+ $('gm').innerHTML='';$('gmNote').hidden=true;
+ $('lab').textContent=c.n;$('lab2').textContent=c.lat.toFixed(2)+'° N, '+c.lon.toFixed(2)+'° E';
+ morph(1100);if(window.GSL_city)GSL_city(k)}
+$('gmBtn').onclick=function(){var c=C[cur],f=document.createElement('iframe');$('gm').innerHTML='';
+ f.src='https://www.google.com/maps?q='+c.lat+','+c.lon+'&z=11&output=embed';f.title='Google Map of '+c.n;f.loading='lazy';
+ f.style.cssText='width:100%;height:320px;border:0;margin-top:1rem';$('gm').appendChild(f);$('gmNote').hidden=false};
+pick('chennai');
+})();
+</script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
+<script src="terrain_data.js" onerror="void 0"></script>
+<script>
+/* Dependency-free canvas charts (line, bar, pie, doughnut) with morphing updates. Mimics the small Chart.js subset this page uses. */
+(function(){
+function MiniChart(cv,cfg){var me=this;me.cv=cv;me.type=cfg.type;me.data=cfg.data;me.options=cfg.options||{};me.shown=null;me.raf=0;
+ if(window.ResizeObserver)new ResizeObserver(function(){me.draw(me.shown||me.vals())}).observe(cv.parentNode);me.update()}
+MiniChart.defaults={color:'',font:{family:''}};
+MiniChart.prototype.vals=function(){var d=this.data;return this.type==='pie'||this.type==='doughnut'?[d.datasets[0].data.slice()]:d.datasets.map(function(s){return s.data.slice()})};
+MiniChart.prototype.update=function(){var me=this,to=me.vals(),from=me.shown;cancelAnimationFrame(me.raf);
+ var same=from&&from.length===to.length&&from.every(function(a,i){return a.length===to[i].length});
+ if(!same||matchMedia('(prefers-reduced-motion: reduce)').matches){me.shown=to;me.draw(to);return}
+ var t0=performance.now(),du=700;(function f(now){var p=Math.min(1,(now-t0)/du),e=1-Math.pow(1-p,3);
+  var cur=to.map(function(a,i){return a.map(function(v,k){var u=from[i][k];return(v==null||u==null)?v:u+(v-u)*e})});me.draw(cur);if(p<1)me.raf=requestAnimationFrame(f);else me.shown=to})(t0)};
+MiniChart.prototype.draw=function(vals){var cv=this.cv,r=cv.parentNode.getBoundingClientRect(),dpr=Math.min(window.devicePixelRatio||1,2),W=r.width,H=r.height;if(!W||!H)return;
+ cv.width=W*dpr;cv.height=H*dpr;cv.style.width=W+'px';cv.style.height=H+'px';var x=cv.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,W,H);
+ var ink=getComputedStyle(document.body).color,d=this.data,ds=d.datasets,pie=this.type==='pie'||this.type==='doughnut';
+ x.font='12px "Hanken Grotesk",system-ui,sans-serif';x.fillStyle=ink;x.textBaseline='middle';
+ /* legend */
+ var items=pie?d.labels.map(function(l,i){return[l,ds[0].backgroundColor[i]]}):(this.type==='bar'?[]:ds.map(function(s){return[s.label,s.borderColor]}));
+ var lx=0,ly=H-10,rows=[[]],wsum=0;items.forEach(function(it){var w=x.measureText(it[0]).width+26;if(wsum+w>W&&rows[rows.length-1].length){rows.push([]);wsum=0}rows[rows.length-1].push([it,w]);wsum+=w});
+ var legH=items.length?rows.length*18+6:0;
+ if(items.length){rows.forEach(function(row,ri){var tw=row.reduce(function(a,b){return a+b[1]},0),px=(W-tw)/2,py=H-legH+9+ri*18;row.forEach(function(c){x.fillStyle=c[0][1];x.fillRect(px,py-5,10,10);x.fillStyle=ink;x.textAlign='left';x.fillText(c[0][0],px+14,py);px+=c[1]})})}
+ var bot=H-legH;
+ if(pie){var v=vals[0],tot=v.reduce(function(a,b){return a+(b||0)},0)||1,cx=W/2,cy=bot/2,R=Math.max(10,Math.min(W,bot)/2-6),cut=this.type==='doughnut'?(parseFloat((this.options.cutout||'58%'))/100)*R:0,a0=-Math.PI/2;
+  v.forEach(function(val,i){var a1=a0+(val||0)/tot*Math.PI*2;x.beginPath();x.moveTo(cx,cy);x.arc(cx,cy,R,a0,a1);x.closePath();x.fillStyle=ds[0].backgroundColor[i];x.fill();x.strokeStyle=getComputedStyle(document.body).backgroundColor||'#fff';x.lineWidth=2;x.stroke();a0=a1});
+  if(cut){x.globalCompositeOperation='destination-out';x.beginPath();x.arc(cx,cy,cut,0,7);x.fill();x.globalCompositeOperation='source-over'}return}
+ var sc=((this.options.scales||{}).y)||{},all=[].concat.apply([],vals).filter(function(n){return n!=null}),mx=sc.max!=null?sc.max:nice(Math.max.apply(null,all.concat([1]))*1.05),mn=sc.min!=null?sc.min:0,L=40,Rg=W-10,T=10,B=bot-(this.type==='bar'?34:((((this.options.scales||{}).x||{}).ticks||{}).display===false?8:22));
+ x.textAlign='right';x.strokeStyle='rgba(128,128,128,.25)';x.lineWidth=1;
+ for(var k=0;k<=4;k++){var yy=B-(B-T)*k/4,tv=mn+(mx-mn)*k/4;x.beginPath();x.moveTo(L,yy);x.lineTo(Rg,yy);x.stroke();x.fillStyle=ink;x.fillText(Math.abs(tv)>=100?Math.round(tv):tv.toFixed(1).replace(/\.0$/,''),L-5,yy)}
+ var Y=function(val){return B-(val-mn)/(mx-mn||1)*(B-T)};
+ if(this.type==='bar'){var n=d.labels.length,bw=(Rg-L)/n;vals[0].forEach(function(val,i){var xx=L+i*bw+bw*.15,h=B-Y(val);x.fillStyle=ds[0].backgroundColor[i%ds[0].backgroundColor.length];x.fillRect(xx,Y(val),bw*.7,h);x.fillStyle=ink;x.textAlign='center';x.fillText(Math.round(val),xx+bw*.35,Y(val)-8);
+   var w=d.labels[i].split(' ')[0];x.fillText(w,xx+bw*.35,B+12);if(d.labels[i].indexOf(' ')>0)x.fillText(d.labels[i].split(' ').slice(1,3).join(' '),xx+bw*.35,B+26)});return}
+ var n2=d.labels.length,xs=function(i){return L+(Rg-L)*(n2>1?i/(n2-1):0)};
+ if((((this.options.scales||{}).x||{}).ticks||{}).display!==false){x.textAlign='center';x.fillStyle=ink;var step=Math.ceil(n2/7);d.labels.forEach(function(lb,i){if(i%step===0)x.fillText(lb,xs(i),B+12)})}
+ ds.forEach(function(s,si){var v=vals[si];x.beginPath();var pen=false,lastI=-1;v.forEach(function(val,i){if(val==null){pen=false;return}var X=xs(i),Yv=Y(val);if(!pen){x.moveTo(X,Yv);pen=true}else x.lineTo(X,Yv);lastI=i});
+  x.setLineDash(s.borderDash||[]);x.strokeStyle=s.borderColor;x.lineWidth=s.borderWidth||2;x.stroke();x.setLineDash([]);
+  if(s.fill){var f=v.findIndex(function(a){return a!=null});if(f>=0&&lastI>f){x.lineTo(xs(lastI),B);x.lineTo(xs(f),B);x.closePath();x.fillStyle=s.backgroundColor;x.fill()}}})};
+function nice(v){var m=Math.pow(10,Math.floor(Math.log10(v/4))),st=[1,2,2.5,5,10].find(function(k){return k*m>=v/4})*m;return st*4}
+window.Chart=MiniChart;
+})();
+</script>
+<script>
+var GSL=(function(){
+var G=48;
+function nz(u,v,s){return Math.sin(u*9.1+s)*Math.cos(v*7.3+s*2)*.5+Math.sin(u*21+v*17+s)*.25}
+function g(x,m,w){return Math.exp(-Math.pow((x-m)/w,2))}
+var T={
+chennai:function(u,v){var h=1.5+9*Math.pow(Math.max(0,1-u*1.05),1.6);h-=3.2*g(v,.45+.08*Math.sin(u*9),.035);h-=2*g(v,.72+.05*Math.sin(u*7+1),.03);h+=.35*nz(u,v,1);if(u>.86)h-=(u-.86)*50;return h},
+trichy:function(u,v){var h=8+3*(1-u)+16*Math.exp(-(Math.pow(u-.45,2)+Math.pow(v-.42,2))/.006);h-=2.8*g(v,.3+.06*Math.sin(u*8),.03);h-=2.8*g(v,.62+.05*Math.sin(u*6),.03);return h+.4*nz(u,v,2)},
+pondy:function(u,v){var h=1.2+2.5*(1-u)+.5*nz(u,v,3);h-=2.6*Math.exp(-(Math.pow((u-.6)/.14,2)+Math.pow((v-.55)/.16,2)));if(u>.88)h-=(u-.88)*45;return h},
+thiruvarur:function(u,v){var h=3+1.8*(1-u)+.3*nz(u,v,4);[.2,.5,.8].forEach(function(k){h-=1.4*g(v,k+.03*Math.sin(u*10),.015)});h-=2.6*Math.exp(-(Math.pow((u-.5)/.07,2)+Math.pow((v-.45)/.07,2)));return h}};
+var K={chennai:.007,trichy:.011,pondy:.0065,thiruvarur:.0095};
+function real(k){var W=(typeof window!=='undefined')?window.GS_TERRAIN:null,R=W&&W[k];return R&&R.h&&R.h.length===G*G?R:null}
+function heights(k){var R=real(k);if(R)return Float32Array.from(R.h);var a=new Float32Array(G*G);for(var i=0;i<G*G;i++)a[i]=T[k]((i%G)/(G-1),Math.floor(i/G)/(G-1));return a}
+function pct(k,p){var a=Array.prototype.slice.call(heights(k)).sort(function(x,y){return x-y});return a[Math.min(a.length-1,Math.floor(a.length*p))]}
+function base(k){return real(k)?pct(k,.05):0}
+function range(k){return real(k)?[pct(k,.02),Math.max(pct(k,.98),pct(k,.02)+2)]:[0,12]}
+function level(k,mm,drain){return base(k)+K[k]*mm*(1-.6*drain)}
+var ST=[[0,[191,233,228]],[.3,[111,195,208]],[1,[58,143,194]],[2,[45,95,168]],[3.5,[75,47,138]],[6,[30,20,70]]];
+function depthRGB(d){if(d<=0)return ST[0][1];for(var i=1;i<ST.length;i++){if(d<=ST[i][0]){var a=ST[i-1],b=ST[i],t=(d-a[0])/(b[0]-a[0]);return[0,1,2].map(function(c){return a[1][c]+(b[1][c]-a[1][c])*t})}}return ST[ST.length-1][1]}
+function band(d){return d<.05?'Dry':d<.3?'Ankle-deep':d<.6?'Knee-deep':d<1.2?'Waist-deep':d<2?'Chest-deep':'Over head'}
+function rescue(h,n){var c=[],i;for(i=0;i<G*G;i++)if(h[i]>.5)c.push(i);c.sort(function(a,b){return h[b]-h[a]});var out=[];
+ for(i=0;i<c.length&&out.length<n;i++){var x=c[i]%G,z=(c[i]/G)|0,ok=true;out.forEach(function(o){var dx=o%G-x,dz=((o/G)|0)-z;if(Math.sqrt(dx*dx+dz*dz)<14)ok=false});if(ok)out.push(c[i])}return out}
+function route(h,L,wade,src,tg){var n=G*G,dist=new Float32Array(n).fill(1e9),prev=new Int32Array(n).fill(-1),len=new Float32Array(n),done=new Uint8Array(n),T2={};tg.forEach(function(t){T2[t]=1});dist[src]=0;
+ for(var it=0;it<n;it++){var u=-1,b=1e9,i;for(i=0;i<n;i++)if(!done[i]&&dist[i]<b){b=dist[i];u=i}
+  if(u<0)break;
+  if(T2[u]){var p=[],c=u;while(c>=0){p.push(c);c=prev[c]}return{path:p.reverse(),km:len[u]*.1,target:u}}
+  done[u]=1;var ux=u%G,uz=(u/G)|0;
+  for(var dz=-1;dz<=1;dz++)for(var dx=-1;dx<=1;dx++){if(!dx&&!dz)continue;var x=ux+dx,z=uz+dz;if(x<0||z<0||x>=G||z>=G)continue;var v=z*G+x;if(done[v])continue;var d=Math.max(0,L-h[v]);if(d>wade)continue;
+   var st=(dx&&dz)?1.414:1,c2=dist[u]+st*(1+3*d+.5*Math.abs(h[v]-h[u]));if(c2<dist[v]){dist[v]=c2;prev[v]=u;len[v]=len[u]+st}}}
+ return null}
+function regress(y){var n=y.length,sx=0,sy=0,sxy=0,sxx=0,i;for(i=0;i<n;i++){sx+=i;sy+=y[i];sxy+=i*y[i];sxx+=i*i}var den=n*sxx-sx*sx;if(!den)return{m:0,b:y[0]||0};var m=(n*sxy-sx*sy)/den;return{m:m,b:(sy-m*sx)/n}}
+function forecast(y,k,thr){var r=regress(y),n=y.length,f=[];for(var i=1;i<=k;i++)f.push(Math.max(0,Math.min(30,r.b+r.m*(n-1+i))));
+ var last=y[n-1],eta=null;if(r.m>.005&&last<thr)eta=Math.ceil((thr-last)/r.m);return{f:f,slope:r.m,eta:eta}}
+function race(total,drain,cap){var w=[2,3,5,8,14,20,18,12,8,5,3,2],s=0,over=0,peak=0,st=[0];
+ w.forEach(function(x){var inflow=total*x/100*10000*.8/1000;s=Math.max(0,s+inflow-drain-inflow*.1);if(s>cap){over+=s-cap;s=cap}peak=Math.max(peak,s);st.push(s)});
+ return{st:st,over:over,peak:peak,cost:drain*2+cap}}
+function quiz(r){var k=Math.floor(r()*4),pk=function(a){return a[Math.floor(r()*a.length)]};
+ if(k===0){var ev=pk([['Cyclone Fengal at Puducherry',484],['Chennai on 1 December 2015',345],['an average year in Thiruvarur',1184]]),a=pk([50,80,120,200,500]);return{q:ev[1]+' mm of rain fell in '+ev[0]+'. How many litres land on a roof of '+a+' m²?',a:ev[1]*a,u:'litres',h:'Rainfall volume (L) = rain (mm) × area (m²).'}}
+ if(k===1){var L=pk([30,40,50,60]),W=pk([20,30,40]),d=pk([10,15,20,25]);return{q:'A tank is '+L+' cm long and '+W+' cm wide, filled to '+d+' cm. How many litres of water?',a:L*W*d/1000,u:'litres',h:'V = L × W × d ÷ 1000 (cm to litres).'}}
+ if(k===2){var d1=pk([4,6,8]),dt=pk([5,10,20]),rt=pk([.2,.3,.5,.8]);return{q:'Water depth was '+d1+' cm, then '+(d1+rt*dt).toFixed(1)+' cm after '+dt+' minutes. What is the rate of rise in cm per minute?',a:rt,u:'cm/min',h:'Rate = (d₂ − d₁) ÷ Δt.'}}
+ var i2=pk([500,800,1200]),dr=pk([200,300,500]),inf=pk([50,100,150]);return{q:'Inflow is '+i2+' L, drainage '+dr+' L and infiltration '+inf+' L in one hour. By how many litres does storage change?',a:i2-dr-inf,u:'litres',h:'Δstorage = inflow − drainage − infiltration.'}}
+return{G:G,T:T,real:real,base:base,range:range,heights:heights,level:level,depthRGB:depthRGB,band:band,rescue:rescue,route:route,regress:regress,forecast:forecast,race:race,quiz:quiz,ST:ST}})();
+</script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},css=function(v){return getComputedStyle(document.documentElement).getPropertyValue(v).trim()};
+var CITY='chennai',CN={chennai:'Chennai',trichy:'Tiruchirappalli',pondy:'Puducherry',thiruvarur:'Thiruvarur'};
+var POS={chennai:[[.55,.40],[.30,.78],[.62,.55],[.45,.28],[.68,.65],[.52,.62],[.25,.30],[.72,.35]],trichy:[[.62,.50],[.15,.80],[.55,.36],[.35,.55],[.70,.70],[.52,.58],[.20,.25],[.78,.30]],pondy:[[.35,.40],[.20,.80],[.50,.30],[.40,.62],[.55,.72],[.30,.55],[.15,.25],[.70,.45]],thiruvarur:[[.45,.30],[.15,.80],[.55,.60],[.35,.45],[.70,.30],[.40,.62],[.20,.20],[.65,.70]]};
+var CAT=[['Hospital',0xd64545],['Air base / airfield',0x3d5a80],['Market',0xe1b84a],['School shelter',0x6a994e],['Fire station',0xe07a1f],['Bus stand',0x7b6cc4],['Power substation',0x444444],['Police station',0x2a6fb0]];
+var S={mm:0,dr:0,wade:.6,sel:0,route:'',pois:[]};
+/* ---------- depth map: 2D canvas (always works) + optional 3D (Three.js) ---------- */
+(function(){
+var G=GSL.G,N=G*G,EX=.9,OFF=0,RG=[0,12],LC=[142,152,103],HC=[141,105,89],PK=[248,243,236];
+var hC=GSL.heights(CITY),hT=hC,dep=new Float32Array(N),pins=[],resc=[],pend=false,vis=true,mode='2d',R3=null,tw=0,anim=0;
+var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function exFor(k){return GSL.real(k)?14/Math.max(2,GSL.range(k)[1]-GSL.range(k)[0]):.9}
+EX=exFor(CITY);OFF=GSL.base(CITY);RG=GSL.range(CITY);
+function landRGB(h){var t=Math.min(1,Math.max(0,(h-RG[0])/(RG[1]-RG[0]))),a=t<.5?LC:HC,b=t<.5?HC:PK,k=t<.5?t*2:(t-.5)*2;return[a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k,a[2]+(b[2]-a[2])*k]}
+function wx(i){return -G/2+(i%G)*G/(G-1)}function wz(i){return -G/2+((i/G)|0)*G/(G-1)}
+function hex(c){return'#'+('000000'+c.toString(16)).slice(-6)}
+/* ----- optional 3D renderer ----- */
+function make3(){
+ var cv=$('c3d'),ren=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});ren.setPixelRatio(Math.min(devicePixelRatio||1,2));
+ var sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(45,1.33,.1,400);
+ sc.add(new THREE.AmbientLight(0xffffff,.8));var dl=new THREE.DirectionalLight(0xffffff,.7);dl.position.set(30,60,20);sc.add(dl);
+ var tg=new THREE.PlaneGeometry(G,G,G-1,G-1);tg.rotateX(-Math.PI/2);tg.setAttribute('color',new THREE.BufferAttribute(new Float32Array(N*3),3));
+ sc.add(new THREE.Mesh(tg,new THREE.MeshLambertMaterial({vertexColors:true})));
+ var wg=new THREE.PlaneGeometry(G,G,G-1,G-1);wg.rotateX(-Math.PI/2);wg.setAttribute('color',new THREE.BufferAttribute(new Float32Array(N*4),4));
+ sc.add(new THREE.Mesh(wg,new THREE.MeshBasicMaterial({vertexColors:true,transparent:true,depthWrite:false})));
+ var pg=new THREE.Group(),rg=new THREE.Group(),pm=[],th=.8,ph=.95,Rr=64,auto=true,on=false,v3=true,dn=false,lx=0,ly=0,mv=0;sc.add(pg);sc.add(rg);
+ function size(){var r=cv.parentNode.getBoundingClientRect();if(!r.width||!r.height)return;ren.setSize(r.width,r.height,false);cam.aspect=r.width/r.height;cam.updateProjectionMatrix()}
+ if(window.ResizeObserver)new ResizeObserver(size).observe(cv.parentNode);
+ function setCam(){cam.position.set(Rr*Math.sin(ph)*Math.cos(th),Rr*Math.cos(ph)+2,Rr*Math.sin(ph)*Math.sin(th));cam.lookAt(0,2,0)}
+ cv.addEventListener('pointerdown',function(e){dn=true;lx=e.clientX;ly=e.clientY;mv=0;auto=false;cv.setPointerCapture(e.pointerId)});
+ cv.addEventListener('pointermove',function(e){if(!dn)return;var dx=e.clientX-lx,dy=e.clientY-ly;mv+=Math.abs(dx)+Math.abs(dy);th-=dx*.008;ph=Math.max(.3,Math.min(1.45,ph-dy*.008));lx=e.clientX;ly=e.clientY});
+ cv.addEventListener('pointerup',function(e){dn=false;if(mv<5){var r=cv.getBoundingClientRect(),rc=new THREE.Raycaster();rc.setFromCamera(new THREE.Vector2((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height)*2+1),cam);
+  var hits=rc.intersectObjects(pg.children.map(function(g){return g.children[1]}));if(hits.length)selPin(hits[0].object.userData.k)}});
+ cv.addEventListener('wheel',function(e){e.preventDefault();Rr=Math.max(28,Math.min(110,Rr+e.deltaY*.05))},{passive:false});
+ cv.addEventListener('keydown',function(e){if(e.key==='ArrowLeft')th+=.1;if(e.key==='ArrowRight')th-=.1;if(e.key==='ArrowUp')ph=Math.max(.3,ph-.08);if(e.key==='ArrowDown')ph=Math.min(1.45,ph+.08)});
+ if(window.IntersectionObserver)new IntersectionObserver(function(en){v3=en[0].isIntersecting}).observe(cv);
+ (function loop(){requestAnimationFrame(loop);if(!on||!v3)return;if(auto&&!reduce)th+=.0018;setCam();ren.render(sc,cam)})();
+ return{show:function(v){on=v;if(v)size()},
+  fill:function(){var pa=tg.attributes.position.array,ca=tg.attributes.color.array,wa=wg.attributes.position.array,wc=wg.attributes.color.array;
+   for(var i=0;i<N;i++){var h=hC[i],d=dep[i],c=landRGB(h);pa[i*3+1]=(h-OFF)*EX;ca[i*3]=c[0]/255;ca[i*3+1]=c[1]/255;ca[i*3+2]=c[2]/255;
+    if(d>.02){var q=GSL.depthRGB(d);wc[i*4]=q[0]/255;wc[i*4+1]=q[1]/255;wc[i*4+2]=q[2]/255;wc[i*4+3]=.85;wa[i*3+1]=(h+d-OFF)*EX+.04}else{wc[i*4+3]=0;wa[i*3+1]=(h-OFF)*EX}}
+   tg.attributes.position.needsUpdate=tg.attributes.color.needsUpdate=wg.attributes.position.needsUpdate=wg.attributes.color.needsUpdate=true;tg.computeVertexNormals();
+   pm.forEach(function(p){p.g.position.y=(hC[p.i]-OFF)*EX})},
+  pinsSet:function(list){while(pg.children.length)pg.remove(pg.children[0]);pm=[];
+   list.forEach(function(p,k){var g=new THREE.Group(),m=new THREE.MeshLambertMaterial({color:p.c}),cy=new THREE.Mesh(new THREE.CylinderGeometry(.12,.12,3,6),m);cy.position.y=1.5;g.add(cy);
+    var hd=new THREE.Mesh(p.rescue?new THREE.ConeGeometry(.8,2.2,8):new THREE.SphereGeometry(.5,12,8),m);hd.position.y=p.rescue?4:3.2;hd.userData.k=k;g.add(hd);
+    g.position.set(wx(p.i),(hC[p.i]-OFF)*EX,wz(p.i));pg.add(g);pm.push({g:g,i:p.i})})},
+  route:function(path){while(rg.children.length)rg.remove(rg.children[0]);
+   if(path&&path.length>1){var pts=path.map(function(i){return new THREE.Vector3(wx(i),(hC[i]-OFF)*EX+.6,wz(i))});
+    rg.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),Math.min(200,pts.length*3),.25,6),new THREE.MeshBasicMaterial({color:0xe1937d})))}}}}
+try{if(window.THREE)R3=make3()}catch(e){R3=null}
+/* ----- 2D renderer ----- */
+var c2=$('c2d'),x2=c2.getContext('2d'),off=document.createElement('canvas');off.width=off.height=G;var ox=off.getContext('2d'),img=ox.createImageData(G,G);
+function draw2(){if(mode!=='2d')return;var px=img.data,rr=(RG[1]-RG[0])||1;
+ for(var i=0;i<N;i++){var x=i%G,z=(i/G)|0,h=hC[i],hl=hC[z*G+Math.max(0,x-1)],hr=hC[z*G+Math.min(G-1,x+1)],hu=hC[Math.max(0,z-1)*G+x],hd=hC[Math.min(G-1,z+1)*G+x],sh=1+Math.max(-.35,Math.min(.35,((hl-hr)+(hu-hd))/rr*5)),c=landRGB(h),d=dep[i];
+  var r=c[0]*sh,g=c[1]*sh,b=c[2]*sh;if(d>.02){var q=GSL.depthRGB(d);r=r*.15+q[0]*.85;g=g*.15+q[1]*.85;b=b*.15+q[2]*.85}
+  px[i*4]=r;px[i*4+1]=g;px[i*4+2]=b;px[i*4+3]=255}
+ ox.putImageData(img,0,0);x2.imageSmoothingEnabled=true;x2.drawImage(off,0,0,c2.width,c2.height);var s=c2.width/G;
+ if(S.path&&S.path.length>1){x2.beginPath();S.path.forEach(function(i,k){var X=(i%G+.5)*s,Y=((i/G|0)+.5)*s;k?x2.lineTo(X,Y):x2.moveTo(X,Y)});x2.strokeStyle='#e1937d';x2.lineWidth=3.5;x2.lineJoin='round';x2.stroke()}
+ pins.forEach(function(p,k){var X=(p.i%G+.5)*s,Y=((p.i/G|0)+.5)*s;x2.beginPath();if(p.rescue){x2.moveTo(X,Y-9);x2.lineTo(X+8,Y+6);x2.lineTo(X-8,Y+6);x2.closePath()}else x2.arc(X,Y,5.5,0,7);
+  x2.fillStyle=hex(p.c);x2.fill();x2.lineWidth=2;x2.strokeStyle='#fff';x2.stroke();
+  if(k===S.sel){x2.beginPath();x2.arc(X,Y,13,0,7);x2.lineWidth=2.5;x2.strokeStyle='#2b2a28';x2.stroke()}})}
+c2.addEventListener('click',function(e){var r=c2.getBoundingClientRect(),sx=c2.width/r.width,x=(e.clientX-r.left)*sx,y=(e.clientY-r.top)*sx,s=c2.width/G,best=-1,bd=20*sx;
+ pins.forEach(function(p,k){var dx=(p.i%G+.5)*s-x,dy=((p.i/G|0)+.5)*s-y,d=Math.sqrt(dx*dx+dy*dy);if(d<bd){bd=d;best=k}});if(best>=0)selPin(best)});
+/* ----- shared logic ----- */
+function paint(){var L=GSL.level(CITY,S.mm,S.dr/100);for(var i=0;i<N;i++)dep[i]=Math.max(0,L-hC[i]);if(R3)R3.fill();draw2();updList();sched()}
+function selPin(k){S.sel=k;updList();sched();draw2()}
+function build(){$('terSrc').textContent=GSL.real(CITY)?'Terrain: real elevation (Copernicus 90 m DEM via Open-Meteo), vertical scale exaggerated.':'Terrain: synthetic (run fetch_elevation.py for real elevation).';
+ pins=[];S.pois=[];POS[CITY].forEach(function(p,k){pins.push({i:Math.round(p[1]*(G-1))*G+Math.round(p[0]*(G-1)),name:CAT[k][0],c:CAT[k][1],rescue:false})});
+ resc=GSL.rescue(hT,3);resc.forEach(function(i,k){pins.push({i:i,name:'Rescue point '+'ABC'[k]+' (high ground)',c:0x1fa36b,rescue:true})});
+ if(R3)R3.pinsSet(pins);var ul=$('poi');ul.innerHTML='';
+ pins.forEach(function(p,k){var li=document.createElement('li'),b=document.createElement('button');b.type='button';b.dataset.k=k;
+  b.innerHTML='<span><i class="sw" style="background:'+hex(p.c)+'"></i>'+p.name+'</span><span class="dv"></span>';b.onclick=function(){selPin(k)};li.appendChild(b);ul.appendChild(li)});
+ S.sel=Math.min(S.sel,pins.length-1)}
+function updList(){var btn=$('poi').querySelectorAll('button');S.pois=[];
+ pins.forEach(function(p,k){var d=dep[p.i];S.pois.push({name:p.name,d:d,band:GSL.band(d)});var b=btn[k];if(!b)return;b.setAttribute('aria-pressed',k===S.sel);b.querySelector('.dv').textContent=d.toFixed(2)+' m · '+GSL.band(d)})}
+function drawRoute(){S.path=null;var out=$('rt');
+ if(!pins.length||S.sel>=pins.length){S.route='';out.textContent='';if(R3)R3.route(null);draw2();return}
+ var L=GSL.level(CITY,S.mm,S.dr/100),src=pins[S.sel].i,nm=pins[S.sel].name;
+ if(resc.indexOf(src)>=0){S.route=nm+' is itself a rescue point on high ground.'}
+ else{var r=GSL.route(hC,L,S.wade,src,resc);
+  if(!r)S.route='No safe route from '+nm+': every path crosses water deeper than '+S.wade.toFixed(1)+' m.';
+  else{S.path=r.path;S.route='From '+nm+' to the nearest rescue point: '+r.km.toFixed(1)+' km, about '+Math.round(r.km/4*60)+' min on foot, avoiding water deeper than '+S.wade.toFixed(1)+' m. (Illustrative scale: 1 cell = 100 m.)'}}
+ out.textContent=S.route;if(R3)R3.route(S.path);draw2()}
+function sched(){if(pend)return;pend=true;requestAnimationFrame(function(){pend=false;drawRoute()})}
+function setMode(m){if(m==='3d'&&!R3)m='2d';mode=m;$('c3d').style.display=m==='3d'?'block':'none';$('c2d').style.display=m==='2d'?'block':'none';if(R3)R3.show(m==='3d');
+ Array.prototype.forEach.call($('vm').children,function(b){b.setAttribute('aria-pressed',b.dataset.m===m)});if(m==='2d')draw2()}
+function setCity(k,instant){CITY=k;hT=GSL.heights(k);var from=hC.slice(),t0=performance.now(),du=(reduce||instant)?0:1300,o0=OFF,o1=GSL.base(k),x0=EX,x1=exFor(k),r0=RG,r1=GSL.range(k);cancelAnimationFrame(anim);
+ Array.prototype.forEach.call($('dChips').children,function(b){b.setAttribute('aria-pressed',b.dataset.k===k)});
+ var step=function(now){var p=du?Math.min(1,(now-t0)/du):1,e=1-Math.pow(1-p,3);OFF=o0+(o1-o0)*e;EX=x0+(x1-x0)*e;RG=[r0[0]+(r1[0]-r0[0])*e,r0[1]+(r1[1]-r0[1])*e];
+  for(var i=0;i<N;i++)hC[i]=from[i]+(hT[i]-from[i])*e;paint();if(p<1)anim=requestAnimationFrame(step);else{build();paint()}};step(t0)}
+window.GSL_city=function(k){if(k!==CITY)setCity(k)};
+Object.keys(CN).forEach(function(k){var b=document.createElement('button');b.textContent=CN[k];b.dataset.k=k;b.onclick=function(){var c=document.querySelector('#cityChips [data-k="'+k+'"]');if(c)c.click();else setCity(k)};$('dChips').appendChild(b)});
+[['2d','2D map'],['3d','3D view']].forEach(function(v){var b=document.createElement('button');b.type='button';b.textContent=v[1];b.dataset.m=v[0];if(v[0]==='3d'&&!R3){b.disabled=true;b.title='3D needs the Three.js library and WebGL'}b.onclick=function(){setMode(v[0])};$('vm').appendChild(b)});
+$('vnote').textContent=R3?'':'The 3D view is unavailable here (the Three.js library or WebGL could not start), so the 2D map shows the same data.';
+function lab(){$('mmv').textContent=Math.round(S.mm)+' mm';$('drv').textContent=S.dr+'%';$('wdv').textContent=S.wade.toFixed(1)+' m'}
+$('mm').oninput=function(){S.mm=+this.value;lab();paint()};$('dr').oninput=function(){S.dr=+this.value;lab();paint()};$('wd').oninput=function(){S.wade=+this.value;lab();sched()};
+function rainTo(v,ms){cancelAnimationFrame(tw);var f=S.mm,t0=performance.now();(function s(now){var p=Math.min(1,(now-t0)/(reduce?1:ms)),e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;S.mm=f+(v-f)*e;$('mm').value=S.mm;lab();paint();if(p<1)tw=requestAnimationFrame(s)})(t0)}
+$('pF').onclick=function(){rainTo(484,4000)};$('pC').onclick=function(){rainTo(345,3500)};$('pD').onclick=function(){rainTo(0,2500)};window.GSL_setRain=function(v){rainTo(Math.min(500,v),2500)};
+setInterval(function(){if($('auto').checked&&vis){var n=S.mm+4+Math.random()*16;if(n>440&&Math.random()<.5)rainTo(0,3000);else rainTo(Math.min(500,n),2500)}},3000);
+if(window.IntersectionObserver)new IntersectionObserver(function(en){vis=en[0].isIntersecting}).observe($('c2d').parentNode);
+var lg=GSL.ST.map(function(s){return'rgb('+s[1].join(',')+') '+Math.min(100,s[0]/6*100)+'%'}).join(',');$('leg').style.background='linear-gradient(90deg,'+lg+')';[[0,'0 m'],[1,'1 m'],[2,'2 m'],[3.5,'3.5 m'],[6,'6 m+']].forEach(function(t){var sp=document.createElement('span');sp.textContent=t[1];sp.style.left=(t[0]/6*100)+'%';$('legl').appendChild(sp)});
+window.GSL_snap=function(){return{city:CN[CITY],mm:Math.round(S.mm),dr:S.dr,wade:S.wade,pois:S.pois,route:S.route,real:!!GSL.real(CITY)}};
+Array.prototype.forEach.call($('dChips').children,function(b){b.setAttribute('aria-pressed',b.dataset.k===CITY)});
+build();lab();setMode(R3?'3d':'2d');paint();
+})();
+/* ---------- live charts + forecast ---------- */
+(function(){
+if(!window.Chart){$('lcw').innerHTML='<p class="note">The chart library could not load here.</p>';return}
+Chart.defaults.color=getComputedStyle(document.body).color;Chart.defaults.font.family='Hanken Grotesk,system-ui,sans-serif';
+var lc=new Chart($('lc'),{type:'line',data:{labels:[],datasets:[{label:'Measured depth (cm, simulated)',data:[],borderColor:'#e1937d',backgroundColor:'rgba(225,147,125,.2)',fill:true,tension:.3,pointRadius:0},{label:'Trend forecast',data:[],borderColor:'#8e9867',borderDash:[6,5],tension:.3,pointRadius:0},{label:'Alert level 18 cm',data:[],borderColor:'#c0392b',borderWidth:1,pointRadius:0}]},options:{responsive:true,maintainAspectRatio:false,animation:{duration:700},scales:{y:{min:0,max:30,title:{display:true,text:'cm'}},x:{ticks:{display:false}}},plugins:{legend:{position:'bottom'}}}});
+var rp=new Chart($('rp'),{type:'doughnut',data:{labels:['Depth (40%)','Rise rate (30%)','Soil moisture (15%)','Drainage stress (15%)'],datasets:[{data:[1,1,1,1],backgroundColor:['#3a8fc2','#e1937d','#8e9867','#8d6959'],borderWidth:0}]},options:{responsive:true,maintainAspectRatio:false,animation:{duration:700},cutout:'58%',plugins:{legend:{position:'bottom'}}}});
+function up(){var y=(window.GSL_hist||[]).slice(-30),l=window.GSL_last;if(y.length<3||!l)return;var f=GSL.forecast(y,10,18),n=y.length,lb=[];
+ for(var i=0;i<n+10;i++)lb.push(i);lc.data.labels=lb;lc.data.datasets[0].data=y;
+ var fd=[];for(i=0;i<n-1;i++)fd.push(null);fd.push(y[n-1]);lc.data.datasets[1].data=fd.concat(f.f);lc.data.datasets[2].data=lb.map(function(){return 18});lc.update();
+ rp.data.datasets[0].data=[.4*l.depth,.3*l.rise,.15*l.soil,.15*35];rp.update();
+ $('fc').textContent=f.eta?'Simple linear trend: about '+f.eta+' more readings until the 18 cm alert level (slope '+f.slope.toFixed(2)+' cm per reading).':(f.slope>.005?'Rising, but already above the alert level.':'Trend is flat or falling: no alert level reached within the forecast window.');
+ $('upd').textContent='Updated '+new Date().toLocaleTimeString()}
+up();setInterval(up,1500);
+})();
+/* ---------- seasonal pie + 3D bars ---------- */
+(function(){
+var DS={seasons:{l:['South-west monsoon (Jun–Aug)','North-east monsoon (Sep–Dec)','Winter (Jan–Feb)','Summer (Mar–May)'],v:[302,665,57,100],u:'mm',s:['SW monsoon','NE monsoon','Winter','Summer']},chennai:{l:['North-east monsoon','Rest of year'],v:[60,40],u:'%',s:['NE monsoon','Rest of year']}},cur='seasons',COL=['#3a8fc2','#e1937d','#8e9867','#8d6959'];
+var pie=window.Chart?new Chart($('spie'),{type:'pie',data:{labels:DS.seasons.l,datasets:[{data:DS.seasons.v,backgroundColor:COL,borderWidth:0}]},options:{responsive:true,maintainAspectRatio:false,animation:{duration:900},plugins:{legend:{position:'bottom'}}}}):null;
+var cv=$('c3b'),ren,sc,cam,bars=[],tgt=[0,0,0,0],vis=true,th=.6,bc=null;
+function list(){$('sl').innerHTML=DS[cur].l.map(function(l,i){return'<li><i class="sw" style="background:'+COL[i]+'"></i>'+l+': <b>'+DS[cur].v[i]+' '+DS[cur].u+'</b></li>'}).join('')}
+function set(k){cur=k;var d=DS[k];if(pie){pie.data.labels=d.l;pie.data.datasets[0].data=d.v;pie.update()}if(bc){bc.data.labels=d.s;bc.data.datasets[0].data=d.v;bc.update()}var mx=Math.max.apply(null,d.v);tgt=[0,0,0,0].map(function(_,i){return d.v[i]?d.v[i]/mx*14:0});list()}
+$('ds').onchange=function(){set(this.value)};
+if(window.THREE){try{ren=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});ren.setPixelRatio(Math.min(devicePixelRatio||1,2));sc=new THREE.Scene();cam=new THREE.PerspectiveCamera(40,1.6,.1,100);
+ sc.add(new THREE.AmbientLight(0xffffff,.85));var d=new THREE.DirectionalLight(0xffffff,.6);d.position.set(10,20,10);sc.add(d);
+ COL.forEach(function(c,i){var m=new THREE.Mesh(new THREE.BoxGeometry(3,1,3),new THREE.MeshLambertMaterial({color:c}));m.position.x=(i-1.5)*4.4;sc.add(m);bars.push({m:m,h:.1})});
+ var base=new THREE.Mesh(new THREE.BoxGeometry(20,.3,6),new THREE.MeshLambertMaterial({color:0x8d6959}));base.position.y=-.15;sc.add(base);
+ var rs=function(){var r=cv.parentNode.getBoundingClientRect();if(r.width){ren.setSize(r.width,r.height,false);cam.aspect=r.width/r.height;cam.updateProjectionMatrix()}};rs();if(window.ResizeObserver)new ResizeObserver(rs).observe(cv.parentNode);
+ if(window.IntersectionObserver)new IntersectionObserver(function(e){vis=e[0].isIntersecting}).observe(cv);
+ var rd=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ (function lp(){requestAnimationFrame(lp);if(!vis)return;if(!rd)th+=.004;bars.forEach(function(b,i){b.h+=(Math.max(.05,tgt[i])-b.h)*.08;b.m.scale.y=b.h;b.m.position.y=b.h/2});
+  cam.position.set(Math.sin(th)*14,9,Math.cos(th)*24);cam.lookAt(0,5,0);ren.render(sc,cam)})()}catch(e){cv.parentNode.innerHTML='<p class="note">WebGL is unavailable, so the 3D bars are hidden.</p>'}}
+else{bc=new Chart(cv,{type:'bar',data:{labels:DS[cur].s,datasets:[{data:DS[cur].v,backgroundColor:COL}]},options:{}})}
+set('seasons');
+})();
+/* ---------- maths lab ---------- */
+(function(){
+var cur=null,score=0,streak=0;
+function nq(f){cur=GSL.quiz(Math.random);$('qq').textContent=cur.q;$('qa').value='';$('qf').textContent='';if(f)$('qa').focus()}
+$('qb').onclick=function(){var v=parseFloat($('qa').value);if(isNaN(v)){$('qf').textContent='Type a number first.';return}
+ var ok=Math.abs(v-cur.a)<=Math.max(.05,Math.abs(cur.a)*.01);
+ if(ok){streak++;score+=10+Math.min(streak,5)*2;$('qf').textContent='Correct! '+cur.a.toLocaleString('en-IN')+' '+cur.u+'.'}else{streak=0;$('qf').textContent='Not quite. The answer is '+cur.a.toLocaleString('en-IN')+' '+cur.u+'. '+cur.h}
+ $('qs').textContent=score+' points · streak '+streak;setTimeout(function(){nq(true)},ok?900:2800)};
+$('qh').onclick=function(){$('qf').textContent='Hint: '+cur.h};$('qn').onclick=function(){nq(true)};$('qa').onkeydown=function(e){if(e.key==='Enter')$('qb').click()};nq();
+var best=null,rc=null;
+function rs(){var t=+$('rtot').value,d=+$('rdr').value,c=+$('rcp').value;$('rtv').textContent=t+' mm';$('rdv').textContent=d+' m³/h';$('rcv').textContent=c+' m³';
+ var r=GSL.race(t,d,c);if(rc){rc.data.datasets[0].data=r.st;rc.data.datasets[1].data=r.st.map(function(){return c});rc.update()}
+ var safe=r.over<.5;if(safe&&(best===null||r.cost<best))best=r.cost;
+ $('ro').innerHTML=(safe?'<b>Safe.</b> No overflow.':'<b>Flooded.</b> Overflow '+Math.round(r.over)+' m³.')+' Peak storage '+Math.round(r.peak)+' m³ · cost '+r.cost+(best!==null?' · best safe design so far '+best:'')}
+if(window.Chart)rc=new Chart($('rc'),{type:'line',data:{labels:['0h','1','2','3','4','5','6','7','8','9','10','11','12h'],datasets:[{label:'Stored water (m³)',data:[],borderColor:'#3a8fc2',backgroundColor:'rgba(58,143,194,.2)',fill:true,tension:.3,pointRadius:0},{label:'Storage capacity',data:[],borderColor:'#c0392b',borderWidth:1,pointRadius:0}]},options:{responsive:true,maintainAspectRatio:false,animation:{duration:500},plugins:{legend:{position:'bottom'}}}});
+['rtot','rdr','rcp'].forEach(function(i){$(i).oninput=rs});$('rpre').onclick=function(){$('rtot').value=484;rs()};rs();
+})();
+/* ---------- multi-AI chat ---------- */
+(function(){
+var AG={analyst:['Analyst','You are the Data Analyst of GRAMSURAKSHA. Explain the live readings, forecast and depths plainly and quote the numbers.'],
+risk:['Risk officer','You are the Risk Officer. Judge how exposed the hospital, air base, market, school and other points are from the depth data and suggest educational preparedness steps.'],
+planner:['Rescue planner','You are the Rescue Planner. Explain the route to the nearest rescue point and what would change if roads flood. This is an educational demo, not navigation.'],
+tutor:['Math tutor','You are a friendly maths tutor for school students. Explain the relevant formula with the numbers from the context, then set one short practice question.']};
+var RULES='Answer in under 130 words. Use only the context below plus basic physics; say when something is not known. Never give emergency instructions: point to local authorities and IMD.';
+var STATIC='Reference data: Chennai avg rain 1,298 mm (1970-2000), 2,830 mm in 2021, 294-345 mm in 24 h on 1-2 Dec 2015. Tiruchirappalli avg 860.3 mm (1901-2023). Puducherry 2,561.6 mm in 2021; Cyclone Fengal 48.4 cm in 24 h (IMD) on 1 Dec 2024. Thiruvarur avg 1,184 mm (1901-2000), seasonal split SW 302, NE 665, winter 57, summer 100 mm, avg elevation about 3 m, Cyclone Gaja Nov 2018. Formulas: tank L = L*W*d/1000; rainfall L = mm*m2; balance = inflow - drainage - infiltration; depth = H - t*v/2. The 3D depth map is an illustrative bathtub model on synthetic terrain with illustrative POI positions.';
+var cur='analyst',hist={analyst:[],risk:[],planner:[],tutor:[]},sm=null,busy=false;
+function ctx(){var s=window.GSL_snap?GSL_snap():null,l=window.GSL_last||{},h=(window.GSL_hist||[]).slice(-30),f=h.length>4?GSL.forecast(h,10,18):null,t=STATIC;
+ if(s)t+='\nDepth map (terrain: '+(s.real?'real 90 m DEM elevation':'synthetic')+'): city '+s.city+', rain '+s.mm+' mm, drainage '+s.dr+'%, wade limit '+s.wade+' m. Depths: '+s.pois.map(function(p){return p.name+' '+p.d.toFixed(2)+' m ('+p.band+')'}).join('; ')+'. Route: '+s.route;
+ if(l.w!==undefined)t+='\nSimulated live sensors: water '+l.w.toFixed(1)+' cm, soil '+l.soil.toFixed(0)+'%, temperature '+l.t.toFixed(1)+' C, humidity '+l.h.toFixed(0)+'%, risk index '+l.r.toFixed(0)+'/100.';
+ if(f)t+='\nTrend forecast: slope '+f.slope.toFixed(2)+' cm/reading; '+(f.eta?'alert level in about '+f.eta+' readings':'no alert level expected');if(window.GS_LWTXT)t+='\n'+window.GS_LWTXT;t+='\nIMD outlook read 27 Nov 2026: isolated heavy rain likely over Tamil Nadu, Puducherry and Karaikal on 26-27 Nov; isolated to scattered rain to 2 Dec; thunderstorms and gusts 30-40 km/h 26-28 Nov.';return t}
+function offline(q){var s=window.GSL_snap?GSL_snap():null,l=q.toLowerCase();if(!s)return 'Offline fallback (rule-based, not AI): the depth map is not available.';
+ var words=['hospital','air','market','school','fire','bus','power','police','rescue'];
+ for(var i=0;i<words.length;i++)if(l.indexOf(words[i])>=0){var p=s.pois.filter(function(x){return x.name.toLowerCase().indexOf(words[i])>=0});if(p.length)return 'Offline fallback (rule-based, not AI): '+p.map(function(x){return x.name+' is at '+x.d.toFixed(2)+' m ('+x.band+')'}).join('; ')+' in '+s.city+' with '+s.mm+' mm of rain.'}
+ var wet=s.pois.filter(function(x){return x.d>.05}).length;return 'Offline fallback (rule-based, not AI): in '+s.city+' at '+s.mm+' mm, '+wet+' of '+s.pois.length+' points have water. '+s.route}
+function tabs(){var t=$('agTabs');t.innerHTML='';Object.keys(AG).forEach(function(k){var b=document.createElement('button');b.type='button';b.textContent=AG[k][0];b.setAttribute('aria-pressed',k===cur);b.onclick=function(){cur=k;tabs()};t.appendChild(b)})}
+function add(cls,txt){var d=document.createElement('div');d.className='msg '+cls;d.textContent=txt;$('agLog').appendChild(d);$('agLog').scrollTop=1e9;return d}
+var SESS=(function(){try{var v=sessionStorage.getItem('gsSess');if(v)return v}catch(e){}var a=new Uint8Array(12);crypto.getRandomValues(a);var v2='s'+Array.prototype.map.call(a,function(x){return('0'+x.toString(16)).slice(-2)}).join('');try{sessionStorage.setItem('gsSess',v2)}catch(e){}return v2})();
+function viaOn(){return window.GS_AI&&window.GS_AI.configured}
+async function viaBackend(k,q,out,suf){var txt='';
+ try{var r=await fetch((window.GS_API_BASE||'')+'/api/ai/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({session:SESS+'-'+(suf||k),role:k,message:q,city:CITY,client_context:ctx().slice(0,3500)})});
+  if(!r.ok||!r.body){out.textContent=r.status===429?'Too many questions at once. Wait a moment and try again.':'The server could not answer (HTTP '+r.status+').';return out.textContent}
+  var rd=r.body.getReader(),dec=new TextDecoder(),buf='';
+  while(true){var x=await rd.read();if(x.done)break;buf+=dec.decode(x.value,{stream:true});var parts=buf.split('\n\n');buf=parts.pop();
+   parts.forEach(function(pp){if(pp.indexOf('data: ')!==0)return;var j;try{j=JSON.parse(pp.slice(6))}catch(e){return}if(j.t){txt+=j.t;out.textContent=txt}})}
+  if(!txt)out.textContent='The server returned an empty answer.';return txt||out.textContent}
+ catch(e){out.textContent='Could not reach the server. '+offline(q);return out.textContent}}
+async function call(k,q,out){if(viaOn())return viaBackend(k,q,out);var full=RULES+'\n\nRole: '+AG[k][1]+'\n\nContext:\n'+ctx()+'\n\nQuestion: '+q;
+ if(!sm){out.textContent=offline(q);return out.textContent}
+ try{var r=await sm(hist[k].concat([{role:'user',content:full}]),{onText:function(t){out.textContent=t.text},modelTier:'quick',cache:false});hist[k].push({role:'user',content:q},{role:'assistant',content:r.text});if(hist[k].length>12)hist[k].splice(0,2);out.textContent=r.text;return r.text}
+ catch(e){out.textContent=(e&&e.code==='not_granted')?'Permission was declined, so live AI is off. '+offline(q):'The AI could not answer just now. '+offline(q);return out.textContent}}
+async function ask(){var q=$('agQ').value.trim();if(!q||busy)return;busy=true;$('agQ').value='';add('u',q);var o=add('a','Thinking…');o.setAttribute('data-who',AG[cur][0]);await call(cur,q,o);busy=false}
+async function council(){var q=$('agQ').value.trim();if(!q||busy)return;busy=true;$('agQ').value='';add('u','Council: '+q);
+ var ks=['analyst','risk','planner'],outs=ks.map(function(k){var o=add('a','Thinking…');o.setAttribute('data-who',AG[k][0]);return o});
+ var res=await Promise.all(ks.map(function(k,i){return call(k,q,outs[i])}));
+ var sy=add('a','Combining the three answers…');sy.setAttribute('data-who','Synthesiser');
+ if(viaOn()){await viaBackend('analyst','Combine these three expert answers about a flood-preparedness demo into one balanced brief of at most 5 short lines. Flag any disagreement. Educational only.\n\n'+ks.map(function(k,i){return AG[k][0]+': '+res[i]}).join('\n\n'),sy,'syn')}else if(!sm){sy.textContent='Offline fallback has a single rule-based answer, so there is nothing to combine.'}else{try{var r=await sm('Combine these three expert answers about a flood-preparedness demo into one balanced brief of at most 5 short lines. Flag any disagreement. Educational only.\n\n'+ks.map(function(k,i){return AG[k][0]+': '+res[i]}).join('\n\n'),{onText:function(t){sy.textContent=t.text},modelTier:'quick',cache:false});sy.textContent=r.text}catch(e){sy.textContent='Could not combine the answers just now.'}}
+ busy=false}
+$('agBtn').onclick=ask;$('agAll').onclick=council;$('agClr').onclick=function(){$('agLog').innerHTML='';for(var k in hist)hist[k]=[];if(viaOn())Object.keys(AG).concat(['syn']).forEach(function(k){fetch((window.GS_API_BASE||'')+'/api/ai/clear',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({session:SESS+'-'+k})}).catch(function(){})})};
+$('agQ').onkeydown=function(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();ask()}};
+['Which critical point floods first?','Why does the risk index move?','Is the hospital reachable now?','Explain rainfall volume with a worked example'].forEach(function(t){var b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=function(){$('agQ').value=t;$('agQ').focus()};$('agSug').appendChild(b)});
+tabs();
+function setNote(){var n=$('agNote');if(viaOn())n.textContent='Live AI through your server ('+GS_AI.provider+', '+GS_AI.model+'). The API key stays on the server; answers stream in.';
+ else n.textContent=sm?'Live AI on: four specialist agents plus a council. Answers use the data on this page.':'Live AI is unavailable here, so a clearly labelled rule-based offline fallback answers instead.'}
+window.GSL_aiNote=setNote;
+if(window.claude&&claude.use){claude.use('sample').then(function(s){sm=s||null;setNote()}).catch(function(){setNote()})}else setNote();
+})();
+})();
+</script>
+<script>
+/* live backend hook: active only when this page is served by gs_api.py; otherwise stays in simulation */
+(function(){
+var $=function(i){return document.getElementById(i)},on=false,fails=0,city='chennai';
+function j(p){return fetch((window.GS_API_BASE||'')+p,{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})}
+function badge(t,live){var b=$('srcBadge');if(b){b.textContent=t;b.style.background=live?'#8e9867':''}}
+function poll(){j('/api/latest').then(function(d){fails=0;var r=d&&d.reading;if(!r)return;window.GS_LIVE={last:r};
+ var age=(Date.now()-Date.parse(r.ts))/1000,tm=new Date(r.ts).toLocaleTimeString();
+ badge(age>90?'Stale: last '+r.source+' reading at '+tm:'Live '+r.source+' data · '+r.device_id+' · '+tm,age<=90)}).catch(function(){fails++;if(on&&fails>=3){window.GS_LIVE=null;badge('Connection lost, showing simulation',false)}})}
+function devs(){j('/api/devices').then(function(d){var ul=$('devList');if(!ul||!d.devices.length)return;ul.innerHTML='';
+ d.devices.forEach(function(x){var li=document.createElement('li'),a=document.createElement('span'),i=document.createElement('i');i.className='dot'+(x.online?'':' w');a.appendChild(i);a.appendChild(document.createTextNode((x.name||x.id)));
+ var b=document.createElement('span');b.textContent=x.online?'online':'offline';li.appendChild(a);li.appendChild(b);ul.appendChild(li)})}).catch(function(){})}
+function wx(){j('/api/weather?city='+city).then(function(w){$('wx').textContent='Weather service, not a sensor ('+w.source+', '+w.observed_at+'): '+w.temperature_c+' °C, '+w.humidity_pct+'% humidity, '+w.precipitation_mm+' mm rain, wind '+w.wind_kmh+' km/h.'}).catch(function(){$('wx').textContent=''})}
+function al(){j('/api/alerts?limit=1').then(function(d){var a=d.alerts[0];$('alNote').textContent=a?'Last alert: '+a.level+' at '+a.ts+' ('+a.detail+', '+a.sent+' recipients).':'No alerts sent yet.'}).catch(function(){})}
+j('/api/health').then(function(h){if(h&&h.service==='gramsuraksha'){on=true;j('/api/ai/status').then(function(a){window.GS_AI=a;if(window.GSL_aiNote)GSL_aiNote()}).catch(function(){});poll();devs();wx();al();setInterval(poll,3000);setInterval(devs,15000);setInterval(wx,300000);setInterval(al,15000)}}).catch(function(){});
+var o=window.GSL_city;window.GSL_city=function(k){city=k;if(o)o(k);if(on)wx()};
+})();
+</script>
+<script>
+/* live weather: direct browser fetch from Open-Meteo (blocked in some sandboxes; then the page says so) */
+(function(){
+var $=function(i){return document.getElementById(i)};
+var C=[['chennai','Chennai',13.0827,80.2707],['trichy','Tiruchirappalli',10.7905,78.7047],['pondy','Puducherry',11.9416,79.8083],['thiruvarur','Thiruvarur',10.773,79.637]],LW={},cnt=300,city='chennai',ch=null,PER=300,COL=['#e1937d','#8d6959','#3a8fc2','#8e9867'];
+window.GS_LW=LW;
+function n(v,d){return v==null?'–':(+v).toFixed(d)}
+function ok(r){if(!r.ok)throw new Error(r.status);return r.json()}
+function sum24(h,t){var i=h.time.indexOf(String(t).slice(0,13)+':00');if(i<0)i=0;var s=0;for(var k=i;k<i+24&&k<h.precipitation.length;k++)s+=h.precipitation[k]||0;return s}
+function parse(a,fl){C.forEach(function(c,i){var w=a[i],cur=w.current,rd=null;
+ if(fl&&fl[i]&&fl[i].daily&&fl[i].daily.river_discharge)rd=fl[i].daily.river_discharge[0];
+ LW[c[0]]={t:cur.temperature_2m,h:cur.relative_humidity_2m,p:cur.precipitation,w:cur.wind_speed_10m,r24:sum24(w.hourly,cur.time),daily:w.daily.precipitation_sum,dates:w.daily.time,rd:rd,time:cur.time}})}
+function draw(){var g=$('lwGrid');g.innerHTML='';C.forEach(function(c){var d=LW[c[0]];if(!d)return;var e=document.createElement('div');e.className='c';
+ var lines=[['',c[1]],['t',n(d.t,1)+' °C'],['','Humidity '+n(d.h,0)+'%'],['','Rain now '+n(d.p,1)+' mm · wind '+n(d.w,0)+' km/h'],['r','Next 24 h: '+n(d.r24,1)+' mm'],['','River discharge today: '+(d.rd==null?'not available':n(d.rd,1)+' m³/s (model)')]];
+ lines.forEach(function(l,k){var x=document.createElement(k===0?'h3':l[0]==='t'?'b':'p');if(l[0]==='t')x.className='t';if(l[0]==='r')x.className='r';x.textContent=l[1];e.appendChild(x)});g.appendChild(e)});
+ var tx='Live weather model (Open-Meteo, '+new Date().toLocaleTimeString()+'): '+C.map(function(c){var d=LW[c[0]];return d?c[1]+' '+n(d.t,1)+' C, '+n(d.h,0)+'% RH, next 24 h rain '+n(d.r24,1)+' mm':''}).join('; ')+'.';window.GS_LWTXT=tx;
+ if(window.Chart){var f=LW.chennai;if(!ch){ch=new Chart($('lwc'),{type:'line',data:{labels:[],datasets:[]},options:{responsive:true,maintainAspectRatio:false,animation:{duration:800},scales:{y:{beginAtZero:true,title:{display:true,text:'mm per day'}}},plugins:{legend:{position:'bottom'}}}})}
+  ch.data.labels=f.dates.map(function(x){return x.slice(5)});ch.data.datasets=C.map(function(c,i){return{label:c[1],data:LW[c[0]].daily,borderColor:COL[i],backgroundColor:COL[i],tension:.3,pointRadius:2}});ch.update()}
+ setBtn()}
+function setBtn(){var b=$('pL'),d=LW[city];if(!b)return;b.disabled=!d;if(d)b.textContent='Live 24 h forecast rain: '+n(d.r24,1)+' mm'}
+function load(){fetch((window.GS_API_BASE||'')+'/api/weather/all',{cache:'no-store'}).then(ok).then(function(d){if(!d||!d.cities)throw 0;Object.keys(d.cities).forEach(function(k){LW[k]=d.cities[k]});draw();$('lwBadge').textContent='Live via server · updated '+new Date().toLocaleTimeString();$('lwBadge').style.background='#8e9867';$('lwMsg').textContent='';cnt=PER}).catch(direct)}
+function direct(){var la=C.map(function(c){return c[2]}).join(','),lo=C.map(function(c){return c[3]}).join(',');
+ var u='https://api.open-meteo.com/v1/forecast?latitude='+la+'&longitude='+lo+'&current=temperature_2m,relative_humidity_2m,precipitation,wind_speed_10m&hourly=precipitation&daily=precipitation_sum&forecast_days=7&timezone=Asia%2FKolkata';
+ var f='https://flood-api.open-meteo.com/v1/flood?latitude='+la+'&longitude='+lo+'&daily=river_discharge&forecast_days=2';
+ Promise.all([fetch(u).then(ok),fetch(f).then(ok).catch(function(){return null})]).then(function(r){var a=Array.isArray(r[0])?r[0]:[r[0]],fl=r[1]&&(Array.isArray(r[1])?r[1]:[r[1]]);parse(a,fl);draw();
+  $('lwBadge').textContent='Live · updated '+new Date().toLocaleTimeString();$('lwBadge').style.background='#8e9867';$('lwMsg').textContent='';cnt=PER}).catch(function(){
+  $('lwBadge').textContent='Live fetch unavailable here';$('lwMsg').textContent='This page could not reach the weather service. It is blocked in some preview sandboxes, or you are offline. Open the downloaded page, or serve it from gs_api.py, to see live values.';ph();cnt=PER})}
+function ph(){var g=$('lwGrid');if(g.children.length)return;C.forEach(function(c){var e=document.createElement('div');e.className='c';var h=document.createElement('h3'),q=document.createElement('p');h.textContent=c[1];q.textContent='No live data yet';e.appendChild(h);e.appendChild(q);g.appendChild(e)})}
+$('lwRef').onclick=function(){load()};
+$('pL').onclick=function(){var d=LW[city];if(d&&window.GSL_setRain)GSL_setRain(d.r24)};
+setInterval(function(){cnt--;$('lwCnt').textContent='next refresh in '+Math.max(0,cnt)+' s';if(cnt<=0){cnt=PER;load()}},1000);
+var o=window.GSL_city;window.GSL_city=function(k){city=k;if(o)o(k);setBtn()};
+load();
+})();
+</script>
+</body>
+</html>
