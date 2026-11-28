@@ -11,7 +11,11 @@ from __future__ import annotations
 import json, os, re, time, urllib.error, urllib.request
 import gs_alerts, gs_core
 
-DEFAULT_MODEL = {"anthropic": "claude-sonnet-5-5", "openai": "gpt-4o-mini"}  # check these against your provider's current model list
+DEFAULT_MODEL = {
+    "anthropic": "claude-sonnet-5-5",
+    "openai": "gpt-4o-mini",
+    "groq": "llama-3.3-70b-versatile",
+}
 ROLES = {
     "analyst": "You are the Data Analyst of GRAMSURAKSHA. Explain the latest readings, trend and forecast plainly and quote numbers.",
     "risk": "You are the Risk Officer. Judge exposure of the hospital, air base, market, school and other points from the data and suggest educational preparedness steps.",
@@ -27,16 +31,50 @@ REFERENCE = ("Reference: Chennai avg rain 1,298 mm (1970-2000), 294-345 mm in 24
              "Formulas: tank L = L*W*d/1000; rainfall L = mm*m2; balance = inflow - drainage - infiltration; depth = H - t*v/2.")
 SESSION_RE = re.compile(r"^[A-Za-z0-9_-]{8,64}$")
 
+
 def config(env=os.environ):
-    prov = env.get("GS_AI_PROVIDER", "anthropic").lower()
-    if prov not in ("anthropic", "openai"): prov = "anthropic"
-    key = env.get("ANTHROPIC_API_KEY" if prov == "anthropic" else "OPENAI_API_KEY", "")
-    base = env.get("ANTHROPIC_BASE_URL" if prov == "anthropic" else "OPENAI_BASE_URL",
-                   "https://api.anthropic.com" if prov == "anthropic" else "https://api.openai.com")
-    return {"provider": prov, "key": key, "model": env.get("GS_AI_MODEL") or DEFAULT_MODEL[prov], "base": base.rstrip("/")}
+    prov = env.get("GS_AI_PROVIDER", "anthropic").lower().strip()
+
+    if prov not in ("anthropic", "openai", "groq"):
+        prov = "anthropic"
+
+    key_names = {
+        "anthropic": "ANTHROPIC_API_KEY",
+        "openai": "OPENAI_API_KEY",
+        "groq": "GROQ_API_KEY",
+    }
+
+    base_names = {
+        "anthropic": "ANTHROPIC_BASE_URL",
+        "openai": "OPENAI_BASE_URL",
+        "groq": "GROQ_BASE_URL",
+    }
+
+    default_bases = {
+        "anthropic": "https://api.anthropic.com",
+        "openai": "https://api.openai.com",
+        "groq": "https://api.groq.com/openai",
+    }
+
+    key = env.get(key_names[prov], "").strip()
+    base = env.get(base_names[prov], default_bases[prov])
+
+    return {
+        "provider": prov,
+        "key": key,
+        "model": env.get("GS_AI_MODEL") or DEFAULT_MODEL[prov],
+        "base": base.rstrip("/")
+    }
+
 
 def status(env=os.environ):
-    c = config(env); return {"provider": c["provider"], "model": c["model"], "configured": bool(c["key"])}
+    c = config(env)
+    return {
+        "provider": c["provider"],
+        "model": c["model"],
+        "configured": bool(c["key"])
+    }
+
 
 def clean_message(s):
     s = (s or "").strip() if isinstance(s, str) else ""
